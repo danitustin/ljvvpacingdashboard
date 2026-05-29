@@ -101,7 +101,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$206.9M</div><div class="s" id="kpi-remaining-sub">98.1% dry powder</div></div>
   <div class="kpi"><div class="l">Early Stage</div><div class="v" id="kpi-es" style="color:var(--green)">4.3%</div><div class="s" id="kpi-es-sub">$4.1M of $95.0M deployed</div></div>
   <div class="kpi"><div class="l">Flex</div><div class="v" id="kpi-flex" style="color:var(--green)">0.0%</div><div class="s" id="kpi-flex-sub">$0 of $32.0M deployed</div></div>
-  <div class="kpi"><div class="l">Reserves / Conc.</div><div class="v" id="kpi-conc" style="color:var(--green)">0.0%</div><div class="s" id="kpi-conc-sub">$0 of $84.0M deployed</div></div>
+  <div class="kpi"><div class="l">Concentration</div><div class="v" id="kpi-conc" style="color:var(--green)">0.0%</div><div class="s" id="kpi-conc-sub">$0 of $84.0M deployed</div></div>
 </div>
 
 <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;padding:0 2px">
@@ -149,8 +149,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div><div class="card-title">Early Stage</div><div class="card-sub">$95.0M budget</div></div>
       <div style="text-align:right"><div class="card-pct" id="es-pct" style="color:var(--green)">4.3%</div><div class="card-sub" id="es-sub">$4.1M / $95.0M</div></div>
     </div>
-
-    <div class="sub-hdr" id="es-init-hdr">$4.1M / $95.0M = 4.3%</div>
 
     <div class="row" id="row-core">
       <div class="row-label"><div class="row-name">Core</div><div class="row-detail">2/28 deals · $56.0M budget</div></div>
@@ -214,7 +212,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div class="row-pct" id="pct-prea" style="color:var(--green)">0%</div>
     </div>
 
-    <div class="note">Flex dollars ($32.0M) can be deployed as follow-on into existing portfolio companies or redirected to new core checks at the GP's discretion.</div>
+    <div class="note">Flex dollars ($32.0M) can be deployed as follow-on into existing portfolio companies or redirected to concentration dollars.</div>
   </div>
 
   <!-- CONCENTRATION -->
@@ -490,19 +488,17 @@ function recalculate() {
   const get = (k) => (BASE[k].actual + BASE[k].pipeline + (wif[k]||0));
 
   const earlyTotal = get('core') + get('noncore') + get('wayfinder') + get('scout') + get('fof');
-  const earlyPct = BUD.early_total ? earlyTotal/BUD.early_total*100 : 0;
   const flexTotal = get('prea_followon');
-  const flexPct = BUD.flex_total ? flexTotal/BUD.flex_total*100 : 0;
   const concTotal = get('concentration');
-  const concPct = BUD.conc_total ? concTotal/BUD.conc_total*100 : 0;
   const grandTotal = earlyTotal + flexTotal + concTotal;
+
+  const earlyPct = BUD.early_total ? earlyTotal/BUD.early_total*100 : 0;
+  const flexPct = BUD.flex_total ? flexTotal/BUD.flex_total*100 : 0;
+  const concPct = BUD.conc_total ? concTotal/BUD.conc_total*100 : 0;
 
   // KPIs
   const kd = document.getElementById('kpi-deployed');
   const kr = document.getElementById('kpi-remaining');
-  const kEarly = document.getElementById('kpi-es');
-  const kFlex = document.getElementById('kpi-flex');
-  const kConc = document.getElementById('kpi-conc');
   if(kd) kd.textContent = fmtM(grandTotal);
   if(kr) { kr.textContent = fmtM(BUD.fund_investable - grandTotal); }
 
@@ -520,33 +516,37 @@ function recalculate() {
     kds.textContent = parts.join(' + ');
   }
 
-  if(kEarly) { kEarly.textContent = earlyPct.toFixed(1)+'%'; kEarly.style.color = pctCol(earlyPct); }
-  if(kFlex) { kFlex.textContent = flexPct.toFixed(1)+'%'; kFlex.style.color = pctCol(flexPct); }
-  if(kConc) { kConc.textContent = concPct.toFixed(1)+'%'; kConc.style.color = pctCol(concPct); }
-
+  // Early Stage KPI
+  const ki = document.getElementById('kpi-es');
   const kis = document.getElementById('kpi-es-sub');
-  const kfls = document.getElementById('kpi-flex-sub');
-  const kfs = document.getElementById('kpi-conc-sub');
+  if(ki) { ki.textContent = earlyPct.toFixed(1)+'%'; ki.style.color = pctCol(earlyPct); }
   if(kis) kis.textContent = fmtM(earlyTotal)+' of '+fmtM(BUD.early_total)+' deployed';
-  if(kfls) kfls.textContent = fmtM(flexTotal)+' of '+fmtM(BUD.flex_total)+' deployed';
-  if(kfs) kfs.textContent = fmtM(concTotal)+' of '+fmtM(BUD.conc_total)+' deployed';
 
-  // Early stage header
+  // Flex KPI
+  const kfl = document.getElementById('kpi-flex');
+  const kfls = document.getElementById('kpi-flex-sub');
+  if(kfl) { kfl.textContent = flexPct.toFixed(1)+'%'; kfl.style.color = pctCol(flexPct); }
+  if(kfls) kfls.textContent = fmtM(flexTotal)+' of '+fmtM(BUD.flex_total)+' deployed';
+
+  // Concentration KPI
+  const kc = document.getElementById('kpi-conc');
+  const kcs = document.getElementById('kpi-conc-sub');
+  if(kc) { kc.textContent = concPct.toFixed(1)+'%'; kc.style.color = pctCol(concPct); }
+  if(kcs) kcs.textContent = fmtM(concTotal)+' of '+fmtM(BUD.conc_total)+' deployed';
+
+  // Early stage card header
   const esP = document.getElementById('es-pct');
   const esS = document.getElementById('es-sub');
   if(esP) { esP.textContent = earlyPct.toFixed(1)+'%'; esP.style.color = pctCol(earlyPct); }
   if(esS) esS.textContent = fmtM(earlyTotal)+' / '+fmtM(BUD.early_total);
 
-  const eiH = document.getElementById('es-init-hdr');
-  if(eiH) eiH.textContent = fmtM(earlyTotal)+' / '+fmtM(BUD.early_total)+' = '+(BUD.early_total?earlyTotal/BUD.early_total*100:0).toFixed(1)+'%';
-
-  // Flex header
+  // Flex card header
   const flP = document.getElementById('flex-pct');
   const flS = document.getElementById('flex-sub');
   if(flP) { flP.textContent = flexPct.toFixed(1)+'%'; flP.style.color = pctCol(flexPct); }
   if(flS) flS.textContent = fmtM(flexTotal)+' / '+fmtM(BUD.flex_total);
 
-  // Concentration header
+  // Concentration card header
   const cP = document.getElementById('conc-pct');
   const cS = document.getElementById('conc-sub');
   if(cP) { cP.textContent = concPct.toFixed(1)+'%'; cP.style.color = pctCol(concPct); }
