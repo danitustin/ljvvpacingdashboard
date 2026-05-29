@@ -19,8 +19,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 .kpi .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .kpi .s{font-size:11px;color:var(--td);margin-top:1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid3{display:grid;grid-template-columns:1.2fr 0.8fr 1fr;gap:14px}
-@media(max-width:960px){.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:960px){.grid2{grid-template-columns:1fr}}
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:14px}
 .card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 .card-title{font-size:14px;font-weight:600}
@@ -99,9 +98,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 <div class="kpi-bar">
   <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$4.1M</div><div class="s" id="kpi-deployed-sub">$100K closed + $4.0M pending</div></div>
   <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$206.9M</div><div class="s" id="kpi-remaining-sub">98.1% dry powder</div></div>
-  <div class="kpi"><div class="l">Early Stage</div><div class="v" id="kpi-es" style="color:var(--green)">4.3%</div><div class="s" id="kpi-es-sub">$4.1M of $95.0M deployed</div></div>
-  <div class="kpi"><div class="l">Flex</div><div class="v" id="kpi-flex" style="color:var(--green)">0.0%</div><div class="s" id="kpi-flex-sub">$0 of $32.0M deployed</div></div>
-  <div class="kpi"><div class="l">Concentration</div><div class="v" id="kpi-conc" style="color:var(--green)">0.0%</div><div class="s" id="kpi-conc-sub">$0 of $84.0M deployed</div></div>
+  <div class="kpi"><div class="l">Early Stage</div><div class="v" id="kpi-es" style="color:var(--red)">3.2%</div><div class="s" id="kpi-es-sub">$4.1M of $127.0M deployed</div></div>
+  <div class="kpi"><div class="l">Reserves / Conc.</div><div class="v" id="kpi-conc" style="color:var(--red)">0.0%</div><div class="s" id="kpi-conc-sub">$0 of $84.0M deployed</div></div>
 </div>
 
 <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;padding:0 2px">
@@ -142,93 +140,108 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div id="wif-impact" class="wif-impact"></div>
 </div>
 
-<div class="grid3">
+<div class="grid2">
   <!-- EARLY STAGE -->
   <div class="card">
     <div class="card-hdr">
-      <div><div class="card-title">Early Stage</div><div class="card-sub">$95.0M budget</div></div>
-      <div style="text-align:right"><div class="card-pct" id="es-pct" style="color:var(--green)">4.3%</div><div class="card-sub" id="es-sub">$4.1M / $95.0M</div></div>
+      <div><div class="card-title">Early Stage</div><div class="card-sub">60% of capital · $127.0M budget</div></div>
+      <div style="text-align:right"><div class="card-pct" id="es-pct" style="color:var(--red)">3.2%</div><div class="card-sub" id="es-sub">$4.1M / $127.0M</div></div>
     </div>
+
+    <div class="sub-hdr" id="es-init-hdr">Initial Deploy — $4.1M / $95.0M = 4.3%</div>
 
     <div class="row" id="row-core">
       <div class="row-label"><div class="row-name">Core</div><div class="row-detail">2/28 deals · $56.0M budget</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-core">$0 closed + $3.2M pending</span><span id="rem-core" >$52.8M left</span></div>
-        <div class="bar" id="bar-core"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:5.7%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-core"><div class="bar-fill" style="width:0.0%;background:var(--red)"></div><div class="bar-fill bar-pipeline" style="width:5.7%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-core" style="color:var(--green)">6%</div>
+      <div class="row-pct" id="pct-core" style="color:var(--red)">6%</div>
     </div>
 
     <div class="row" id="row-noncore">
       <div class="row-label"><div class="row-name">Non-core</div><div class="row-detail">1/25 deals · $15.0M</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-noncore">$0 closed + $500K pending</span><span id="rem-noncore" >$14.5M left</span></div>
-        <div class="bar" id="bar-noncore"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:3.3%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-noncore"><div class="bar-fill" style="width:0.0%;background:var(--red)"></div><div class="bar-fill bar-pipeline" style="width:3.3%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-noncore" style="color:var(--green)">3%</div>
+      <div class="row-pct" id="pct-noncore" style="color:var(--red)">3%</div>
     </div>
 
     <div class="row" id="row-wayfinder">
       <div class="row-label"><div class="row-name">Wayfinder</div><div class="row-detail">4/120 deals · $12.0M</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-wayfinder">$100K closed + $300K pending</span><span id="rem-wayfinder" >$11.6M left</span></div>
-        <div class="bar" id="bar-wayfinder"><div class="bar-fill" style="width:0.8%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:2.5%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-wayfinder"><div class="bar-fill" style="width:0.8%;background:var(--red)"></div><div class="bar-fill bar-pipeline" style="width:2.5%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-wayfinder" style="color:var(--green)">3%</div>
+      <div class="row-pct" id="pct-wayfinder" style="color:var(--red)">3%</div>
     </div>
 
     <div class="row" id="row-scout">
       <div class="row-label"><div class="row-name">Scout</div><div class="row-detail">0/100 deals · $2.0M</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-scout">$0 deployed</span><span id="rem-scout" >$2.0M left</span></div>
-        <div class="bar" id="bar-scout"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-scout"><div class="bar-fill" style="width:0.0%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-scout" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-scout" style="color:var(--red)">0%</div>
     </div>
 
     <div class="row" id="row-fof">
       <div class="row-label"><div class="row-name">FoF</div><div class="row-detail">0/10 deals · $10.0M</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-fof">$0 deployed</span><span id="rem-fof" >$10.0M left</span></div>
-        <div class="bar" id="bar-fof"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-fof"><div class="bar-fill" style="width:0.0%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-fof" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-fof" style="color:var(--red)">0%</div>
     </div>
-  </div>
 
-  <!-- FLEX -->
-  <div class="card">
-    <div class="card-hdr">
-      <div><div class="card-title">Flex</div><div class="card-sub">Pre-A follow-on · flexible</div></div>
-      <div style="text-align:right"><div class="card-pct" id="flex-pct" style="color:var(--green)">0.0%</div><div class="card-sub" id="flex-sub">$0 / $32.0M</div></div>
-    </div>
+    <!-- Follow-on -->
+    <div class="sub-hdr divider" id="es-fo-hdr">Follow-on (flexible) — $0 / $32.0M = 0.0%</div>
 
     <div class="row" id="row-prea">
       <div class="row-label"><div class="row-name">Pre-A Follow-on</div><div class="row-detail">0/16 deals · $32.0M</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-prea">$0 deployed</span><span id="rem-prea" >$32.0M left</span></div>
-        <div class="bar" id="bar-prea"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-prea"><div class="bar-fill" style="width:0.0%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-prea" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-prea" style="color:var(--red)">0%</div>
     </div>
 
-    <div class="note">Flex dollars ($32.0M) can be deployed as follow-on into existing portfolio companies or redirected to concentration dollars.</div>
+    <!-- Effective Core Runway -->
+    <div class="sub-hdr divider">Effective Core Runway</div>
+
+    <div style="margin:12px 0">
+      <div style="font-size:24px;font-weight:700;color:var(--t)" id="runway-total">$84.8M</div>
+      <div style="font-size:11px;color:var(--tm)">effective capacity for new core checks</div>
+    </div>
+
+    <div style="height:12px;background:var(--s3);border-radius:6px;overflow:hidden;display:flex;margin-bottom:6px" id="runway-bar">
+      <div style="width:62.3%;background:var(--blue)"></div>
+      <div style="width:37.7%;background:var(--teal);opacity:0.7"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--td);margin-bottom:8px" id="runway-labels">
+      <span>$52.8M Remaining Core budget</span>
+      <span>$32.0M Pre-A follow-on (flexible)</span>
+    </div>
+
+    <div class="note" id="runway-note">At ~$2.0M avg core check, runway supports ~42 additional investments. Pre-A follow-on dollars ($32.0M) can flex between follow-on investments and new initial core checks.</div>
   </div>
 
   <!-- CONCENTRATION -->
   <div class="card">
     <div class="card-hdr">
-      <div><div class="card-title">Reserves / Concentration</div><div class="card-sub">$84.0M budget</div></div>
-      <div style="text-align:right"><div class="card-pct" id="conc-pct" style="color:var(--green)">0.0%</div><div class="card-sub" id="conc-sub">$0 / $84.0M</div></div>
+      <div><div class="card-title">Reserves / Concentration</div><div class="card-sub">40% of capital · $84.0M budget</div></div>
+      <div style="text-align:right"><div class="card-pct" id="conc-pct" style="color:var(--red)">0.0%</div><div class="card-sub" id="conc-sub">$0 / $84.0M</div></div>
     </div>
 
     <div class="row" id="row-conc">
       <div class="row-label"><div class="row-name">Concentration</div><div class="row-detail">0/11 deals · $84.0M</div></div>
       <div class="row-bars">
         <div class="row-stats"><span id="dep-conc">$0 deployed</span><span id="rem-conc" >$84.0M left</span></div>
-        <div class="bar" id="bar-conc"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+        <div class="bar" id="bar-conc"><div class="bar-fill" style="width:0.0%;background:var(--red)"></div></div>
       </div>
-      <div class="row-pct" id="pct-conc" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-conc" style="color:var(--red)">0%</div>
     </div>
 
     <div class="note">Concentration FO ($44M, 8-9 cos) and Super Concentration ($40M, 2 cos) are tracked as a single $84M sleeve.</div>
@@ -257,7 +270,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 
   <!-- Status chips -->
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
-    <span class="pipe-chip" style="border-color:#f59e0b;color:#f59e0b">Review Docs · 1</span><span class="pipe-chip" style="border-color:#f59e0b;color:#f59e0b">Awaiting docs · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 1</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 4</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Draft docs sent · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">TS signed · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">good to sign · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Awaiting Signature · 1</span>
+    <span class="pipe-chip" style="border-color:#34d399;color:#34d399">Docs signed · 1</span><span class="pipe-chip" style="border-color:#f59e0b;color:#f59e0b">Awaiting docs · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 1</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 7</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">good to sign · 2</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">TS signed · 1</span>
   </div>
 
   <!-- Deal table -->
@@ -272,13 +285,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="pipe-name">Lambda Surgical</div>
         <div class="pipe-type">Core</div>
         <div class="pipe-amt">$2.0M</div>
-        <div class="pipe-status" style="color:#6b7190">Draft docs sent</div>
+        <div class="pipe-status" style="color:#6b7190">TS signed</div>
       </div>
       <div class="pipe-row">
         <div class="pipe-name">Danger Testing</div>
         <div class="pipe-type">Core</div>
         <div class="pipe-amt">$1.2M</div>
-        <div class="pipe-status" style="color:#6b7190">good to sign</div>
+        <div class="pipe-status" style="color:#34d399">Docs signed</div>
       </div>
       <div class="pipe-row">
         <div class="pipe-name">ReynKo</div>
@@ -296,7 +309,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="pipe-name">Biological Computing</div>
         <div class="pipe-type">Wayfinder</div>
         <div class="pipe-amt">$100K</div>
-        <div class="pipe-status" style="color:#f59e0b">Review Docs</div>
+        <div class="pipe-status" style="color:#6b7190">good to sign</div>
       </div>
       <div class="pipe-row">
         <div class="pipe-name">Primer</div>
@@ -371,7 +384,7 @@ window.addEventListener('resize',()=>{document.querySelectorAll('[_echarts_insta
 
 // -- What-If Simulator Engine --
 const BASE = {"core": {"actual": 0, "pipeline": 3200000, "budget": 56000000, "deals": 2, "target": 28}, "noncore": {"actual": 0, "pipeline": 500000, "budget": 15000000, "deals": 1, "target": 25}, "wayfinder": {"actual": 100000, "pipeline": 300000, "budget": 12000000, "deals": 4, "target": 120}, "scout": {"actual": 0, "pipeline": 0, "budget": 2000000, "deals": 0, "target": 100}, "fof": {"actual": 0, "pipeline": 0, "budget": 10000000, "deals": 0, "target": 10}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 32000000, "deals": 0, "target": 16}, "concentration": {"actual": 0, "pipeline": 0, "budget": 84000000, "deals": 0, "target": 11}};
-const BUD = {"fund_investable": 211000000, "early_total": 95000000, "flex_total": 32000000, "conc_total": 84000000};
+const BUD = {"fund_investable": 211000000, "early_initial": 95000000, "early_followon": 32000000, "early_total": 127000000, "conc_total": 84000000, "initial_total": 95000000, "followon_total": 116000000};
 const LABELS = {core:'Core',noncore:'Non-core',wayfinder:'Wayfinder',scout:'Scout',fof:'FoF',prea_followon:'Pre-A Follow-on',concentration:'Concentration'};
 const COLORS = {core:'#5b7fff',noncore:'#f59e0b',wayfinder:'#a78bfa',scout:'#6b7190',fof:'#14b8a6',prea_followon:'#ef4444',concentration:'#2dd4bf'};
 const BAR_IDS = {core:'core',noncore:'noncore',wayfinder:'wayfinder',scout:'scout',fof:'fof',prea_followon:'prea',concentration:'conc'};
@@ -389,8 +402,9 @@ function fmtM(v) {
 }
 
 function pctCol(p) {
-  if(p<=50) return 'var(--green)';
-  if(p<=80) return 'var(--amber)';
+  if(p>=95) return p<=105?'var(--green)':'var(--red)';
+  if(p>=75) return 'var(--green)';
+  if(p>=50) return 'var(--amber)';
   return 'var(--red)';
 }
 
@@ -487,18 +501,21 @@ function recalculate() {
   // Recompute rollups
   const get = (k) => (BASE[k].actual + BASE[k].pipeline + (wif[k]||0));
 
-  const earlyTotal = get('core') + get('noncore') + get('wayfinder') + get('scout') + get('fof');
-  const flexTotal = get('prea_followon');
-  const concTotal = get('concentration');
-  const grandTotal = earlyTotal + flexTotal + concTotal;
-
+  const earlyInit = get('core') + get('noncore') + get('wayfinder') + get('scout') + get('fof');
+  const earlyFO = get('prea_followon');
+  const earlyTotal = earlyInit + earlyFO;
   const earlyPct = BUD.early_total ? earlyTotal/BUD.early_total*100 : 0;
-  const flexPct = BUD.flex_total ? flexTotal/BUD.flex_total*100 : 0;
+  const concTotal = get('concentration');
   const concPct = BUD.conc_total ? concTotal/BUD.conc_total*100 : 0;
+  const grandTotal = earlyTotal + concTotal;
+  const initialDep = earlyInit;
+  const followonDep = earlyFO + concTotal;
 
   // KPIs
   const kd = document.getElementById('kpi-deployed');
   const kr = document.getElementById('kpi-remaining');
+  const ki = document.getElementById('kpi-es');
+  const kf = document.getElementById('kpi-conc');
   if(kd) kd.textContent = fmtM(grandTotal);
   if(kr) { kr.textContent = fmtM(BUD.fund_investable - grandTotal); }
 
@@ -516,47 +533,61 @@ function recalculate() {
     kds.textContent = parts.join(' + ');
   }
 
-  // Early Stage KPI
-  const ki = document.getElementById('kpi-es');
-  const kis = document.getElementById('kpi-es-sub');
   if(ki) { ki.textContent = earlyPct.toFixed(1)+'%'; ki.style.color = pctCol(earlyPct); }
+  if(kf) { kf.textContent = concPct.toFixed(1)+'%'; kf.style.color = pctCol(concPct); }
+
+  const kis = document.getElementById('kpi-es-sub');
+  const kfs = document.getElementById('kpi-conc-sub');
   if(kis) kis.textContent = fmtM(earlyTotal)+' of '+fmtM(BUD.early_total)+' deployed';
+  if(kfs) kfs.textContent = fmtM(concTotal)+' of '+fmtM(BUD.conc_total)+' deployed';
 
-  // Flex KPI
-  const kfl = document.getElementById('kpi-flex');
-  const kfls = document.getElementById('kpi-flex-sub');
-  if(kfl) { kfl.textContent = flexPct.toFixed(1)+'%'; kfl.style.color = pctCol(flexPct); }
-  if(kfls) kfls.textContent = fmtM(flexTotal)+' of '+fmtM(BUD.flex_total)+' deployed';
-
-  // Concentration KPI
-  const kc = document.getElementById('kpi-conc');
-  const kcs = document.getElementById('kpi-conc-sub');
-  if(kc) { kc.textContent = concPct.toFixed(1)+'%'; kc.style.color = pctCol(concPct); }
-  if(kcs) kcs.textContent = fmtM(concTotal)+' of '+fmtM(BUD.conc_total)+' deployed';
-
-  // Early stage card header
+  // Early stage header
   const esP = document.getElementById('es-pct');
   const esS = document.getElementById('es-sub');
   if(esP) { esP.textContent = earlyPct.toFixed(1)+'%'; esP.style.color = pctCol(earlyPct); }
   if(esS) esS.textContent = fmtM(earlyTotal)+' / '+fmtM(BUD.early_total);
 
-  // Flex card header
-  const flP = document.getElementById('flex-pct');
-  const flS = document.getElementById('flex-sub');
-  if(flP) { flP.textContent = flexPct.toFixed(1)+'%'; flP.style.color = pctCol(flexPct); }
-  if(flS) flS.textContent = fmtM(flexTotal)+' / '+fmtM(BUD.flex_total);
+  const eiH = document.getElementById('es-init-hdr');
+  if(eiH) eiH.textContent = 'Initial Deploy — '+fmtM(earlyInit)+' / '+fmtM(BUD.early_initial)+' = '+(BUD.early_initial?earlyInit/BUD.early_initial*100:0).toFixed(1)+'%';
 
-  // Concentration card header
+  const efH = document.getElementById('es-fo-hdr');
+  if(efH) efH.textContent = 'Follow-on (flexible) — '+fmtM(earlyFO)+' / '+fmtM(BUD.early_followon)+' = '+(BUD.early_followon?earlyFO/BUD.early_followon*100:0).toFixed(1)+'%';
+
+  // Concentration header
   const cP = document.getElementById('conc-pct');
   const cS = document.getElementById('conc-sub');
   if(cP) { cP.textContent = concPct.toFixed(1)+'%'; cP.style.color = pctCol(concPct); }
   if(cS) cS.textContent = fmtM(concTotal)+' / '+fmtM(BUD.conc_total);
 
+  // Effective runway
+  const coreRem = Math.max(0, BASE.core.budget - get('core'));
+  const preaRem = Math.max(0, BASE.prea_followon.budget - get('prea_followon'));
+  const runTotal = coreRem + preaRem;
+  const estDeals = runTotal > 0 ? Math.floor(runTotal/2000000) : 0;
+
+  const rt = document.getElementById('runway-total');
+  if(rt) rt.textContent = fmtM(runTotal);
+
+  const rb = document.getElementById('runway-bar');
+  if(rb && runTotal > 0) {
+    const cp = coreRem/runTotal*100;
+    const pp = preaRem/runTotal*100;
+    rb.innerHTML = `<div style="width:${cp.toFixed(1)}%;background:var(--blue)"></div><div style="width:${pp.toFixed(1)}%;background:var(--teal);opacity:0.7"></div>`;
+  } else if(rb) {
+    rb.innerHTML = '';
+  }
+
+  const rl = document.getElementById('runway-labels');
+  if(rl) rl.innerHTML = `<span>${fmtM(coreRem)} Remaining Core budget</span><span>${fmtM(preaRem)} Pre-A follow-on (flexible)</span>`;
+
+  const rn = document.getElementById('runway-note');
+  if(rn) rn.textContent = `At ~$2.0M avg core check, runway supports ~${estDeals} additional investments. Pre-A follow-on dollars (${fmtM(preaRem)}) can flex between follow-on investments and new initial core checks.`;
+
   // Impact summary
   if(totalWif > 0) {
     const impEl = document.getElementById('wif-impact');
     impEl.style.display = 'block';
-    impEl.innerHTML = `<b>Scenario impact:</b> +${fmtM(totalWif)} → total deployed <b>${fmtM(grandTotal)}</b> (${(grandTotal/BUD.fund_investable*100).toFixed(1)}% of investable).`;
+    impEl.innerHTML = `<b>Scenario impact:</b> +${fmtM(totalWif)} → total deployed <b>${fmtM(grandTotal)}</b> (${(grandTotal/BUD.fund_investable*100).toFixed(1)}% of investable). Effective core runway: <b>${fmtM(runTotal)}</b> (~${estDeals} more core deals).`;
   }
 }
 
