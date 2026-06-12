@@ -92,7 +92,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <h1>LJV Fund V — Portfolio Construction Pacing</h1>
   <div class="meta">
     <span>$236.4M Committed</span><span>~$211M Investable</span><span>Vintage 2026</span>
-    <span>As of June 10, 2026</span><span>Source: Airtable + Notion (live)</span>
+    <span>As of June 11, 2026</span><span>Source: Airtable + Notion (live)</span>
   </div>
 </div>
 
@@ -171,8 +171,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
     <div class="row" id="row-wayfinder">
       <div class="row-label"><div class="row-name">Wayfinder</div><div class="row-detail">6/120 deals · $12.0M</div></div>
       <div class="row-bars">
-        <div class="row-stats"><span id="dep-wayfinder">$300K closed + $300K pending</span><span id="rem-wayfinder" >$11.4M left</span></div>
-        <div class="bar" id="bar-wayfinder"><div class="bar-fill" style="width:2.5%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:2.5%;background:var(--green)"></div></div>
+        <div class="row-stats"><span id="dep-wayfinder">$300K closed + $280K pending</span><span id="rem-wayfinder" >$11.4M left</span></div>
+        <div class="bar" id="bar-wayfinder"><div class="bar-fill" style="width:2.5%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:2.3%;background:var(--green)"></div></div>
       </div>
       <div class="row-pct" id="pct-wayfinder" style="color:var(--green)">5%</div>
     </div>
@@ -247,17 +247,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 <div class="card" style="margin-top:14px">
   <div class="card-hdr">
     <div><div class="card-title">Closing Pipeline</div><div class="card-sub">Deals in process · Source: Notion</div></div>
-    <div style="text-align:right"><div class="card-pct" style="color:var(--amber)">$1.9M</div><div class="card-sub">8 active deals</div></div>
+    <div style="text-align:right"><div class="card-pct" style="color:var(--amber)">$2.0M</div><div class="card-sub">8 active deals</div></div>
   </div>
 
   <!-- Type breakdown bar -->
   <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;display:flex;gap:1px;margin-bottom:10px">
-    <div style="width:79.8%;background:#f59e0b;height:100%;border-radius:2px" title="Non-core: $1.5M (4 deals)"></div><div style="width:16.0%;background:#a78bfa;height:100%;border-radius:2px" title="Wayfinder: $300K (3 deals)"></div><div style="width:4.3%;background:#3a3d4a;height:100%;border-radius:2px" title="Unclassified: $80K (1 deals)"></div>
+    <div style="width:73.9%;background:#f59e0b;height:100%;border-radius:2px" title="Non-core: $1.5M (4 deals)"></div><div style="width:13.8%;background:#a78bfa;height:100%;border-radius:2px" title="Wayfinder: $280K (3 deals)"></div><div style="width:12.3%;background:#6b7190;height:100%;border-radius:2px" title="TBD: $250K (1 deals)"></div>
   </div>
 
   <!-- Status chips -->
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
-    <span class="pipe-chip" style="border-color:#34d399;color:#34d399">Docs signed · 2</span><span class="pipe-chip" style="border-color:#34d399;color:#34d399">Vector prep wire · 1</span><span class="pipe-chip" style="border-color:#5b7fff;color:#5b7fff">Legal negotiations · 1</span><span class="pipe-chip" style="border-color:#f59e0b;color:#f59e0b">Awaiting docs · 1</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 4</span>
+    <span class="pipe-chip" style="border-color:#34d399;color:#34d399">Docs signed · 1</span><span class="pipe-chip" style="border-color:#34d399;color:#34d399">Vector prep wire · 1</span><span class="pipe-chip" style="border-color:#5b7fff;color:#5b7fff">Legal negotiations · 1</span><span class="pipe-chip" style="border-color:#f59e0b;color:#f59e0b">Awaiting docs · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 1</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 4</span>
   </div>
 
   <!-- Deal table -->
@@ -281,6 +281,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="pipe-status" style="color:#5b7fff">Legal negotiations</div>
       </div>
       <div class="pipe-row">
+        <div class="pipe-name">Rec</div>
+        <div class="pipe-type">TBD</div>
+        <div class="pipe-amt">$250K</div>
+        <div class="pipe-status" style="color:#6b7190">Not started</div>
+      </div>
+      <div class="pipe-row">
         <div class="pipe-name">8-Fold</div>
         <div class="pipe-type">Wayfinder</div>
         <div class="pipe-amt">$100K</div>
@@ -293,14 +299,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="pipe-status" style="color:#ef4444">On Hold</div>
       </div>
       <div class="pipe-row">
-        <div class="pipe-name">Total Health</div>
-        <div class="pipe-type">Wayfinder</div>
-        <div class="pipe-amt">$100K</div>
-        <div class="pipe-status" style="color:#34d399">Docs signed</div>
-      </div>
-      <div class="pipe-row">
         <div class="pipe-name">Revoy</div>
-        <div class="pipe-type">—</div>
+        <div class="pipe-type">Wayfinder</div>
         <div class="pipe-amt">$80K</div>
         <div class="pipe-status" style="color:#34d399">Docs signed</div>
       </div>
@@ -364,7 +364,7 @@ echarts.init(document.getElementById('qc')).setOption({
 window.addEventListener('resize',()=>{document.querySelectorAll('[_echarts_instance_]').forEach(e=>echarts.getInstanceByDom(e)?.resize())});
 
 // -- What-If Simulator Engine --
-const BASE = {"core": {"actual": 3400000, "pipeline": 0, "budget": 56000000, "deals": 2, "target": 28}, "noncore": {"actual": 0, "pipeline": 1500000, "budget": 15000000, "deals": 2, "target": 25}, "wayfinder": {"actual": 300000, "pipeline": 299993.77, "budget": 12000000, "deals": 6, "target": 120}, "scout": {"actual": 0, "pipeline": 0, "budget": 2000000, "deals": 0, "target": 100}, "fof": {"actual": 0, "pipeline": 0, "budget": 10000000, "deals": 0, "target": 10}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 32000000, "deals": 0, "target": 16}, "concentration": {"actual": 0, "pipeline": 0, "budget": 84000000, "deals": 0, "target": 11}};
+const BASE = {"core": {"actual": 3400000, "pipeline": 0, "budget": 56000000, "deals": 2, "target": 28}, "noncore": {"actual": 0, "pipeline": 1500000, "budget": 15000000, "deals": 2, "target": 25}, "wayfinder": {"actual": 300000, "pipeline": 279999.8, "budget": 12000000, "deals": 6, "target": 120}, "scout": {"actual": 0, "pipeline": 0, "budget": 2000000, "deals": 0, "target": 100}, "fof": {"actual": 0, "pipeline": 0, "budget": 10000000, "deals": 0, "target": 10}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 32000000, "deals": 0, "target": 16}, "concentration": {"actual": 0, "pipeline": 0, "budget": 84000000, "deals": 0, "target": 11}};
 const BUD = {"fund_investable": 211000000, "early_total": 95000000, "flex_total": 32000000, "conc_total": 84000000};
 const LABELS = {core:'Core',noncore:'Non-core',wayfinder:'Wayfinder',scout:'Scout',fof:'FoF',prea_followon:'Flex',concentration:'Concentration'};
 const COLORS = {core:'#5b7fff',noncore:'#f59e0b',wayfinder:'#a78bfa',scout:'#6b7190',fof:'#14b8a6',prea_followon:'#ef4444',concentration:'#2dd4bf'};
