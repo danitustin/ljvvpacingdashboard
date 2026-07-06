@@ -252,18 +252,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
     <div class="row" id="row-pool-cyan">
       <div class="row-label"><div class="row-name" style="color:#06b6d4">Cyan</div><div class="row-detail">$8.0M budget</div></div>
       <div class="row-bars">
-        <div class="row-stats"><span id="dep-pool-cyan">$0 deployed</span><span id="rem-pool-cyan" >$8.0M left</span></div>
-        <div class="bar" id="bar-pool-cyan"><div class="bar-fill" style="width:0.0%;background:#06b6d4"></div></div>
+        <div class="row-stats"><span id="dep-pool-cyan">$0 closed + $400K pending</span><span id="rem-pool-cyan" >$7.6M left</span></div>
+        <div class="bar" id="bar-pool-cyan"><div class="bar-fill" style="width:0.0%;background:#06b6d4"></div><div class="bar-fill bar-pipeline" style="width:5.0%;background:#06b6d4"></div></div>
       </div>
-      <div class="row-pct" id="pct-pool-cyan" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-pool-cyan" style="color:var(--green)">5%</div>
     </div>
     <div class="row" id="row-pool-az">
       <div class="row-label"><div class="row-name" style="color:#f43f5e">AZ</div><div class="row-detail">$8.0M budget</div></div>
       <div class="row-bars">
-        <div class="row-stats"><span id="dep-pool-az">$0 deployed</span><span id="rem-pool-az" >$8.0M left</span></div>
-        <div class="bar" id="bar-pool-az"><div class="bar-fill" style="width:0.0%;background:#f43f5e"></div></div>
+        <div class="row-stats"><span id="dep-pool-az">$0 closed + $1.0M pending</span><span id="rem-pool-az" >$7.0M left</span></div>
+        <div class="bar" id="bar-pool-az"><div class="bar-fill" style="width:0.0%;background:#f43f5e"></div><div class="bar-fill bar-pipeline" style="width:12.5%;background:#f43f5e"></div></div>
       </div>
-      <div class="row-pct" id="pct-pool-az" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-pool-az" style="color:var(--green)">12%</div>
     </div>
     <div class="row" id="row-pool-lee">
       <div class="row-label"><div class="row-name" style="color:#14b8a6">Lee</div><div class="row-detail">$8.0M budget</div></div>
@@ -276,10 +276,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
     <div class="row" id="row-pool-scott">
       <div class="row-label"><div class="row-name" style="color:#f59e0b">Scott</div><div class="row-detail">$4.0M budget</div></div>
       <div class="row-bars">
-        <div class="row-stats"><span id="dep-pool-scott">$0 deployed</span><span id="rem-pool-scott" >$4.0M left</span></div>
-        <div class="bar" id="bar-pool-scott"><div class="bar-fill" style="width:0.0%;background:#f59e0b"></div></div>
+        <div class="row-stats"><span id="dep-pool-scott">$0 closed + $400K pending</span><span id="rem-pool-scott" >$3.6M left</span></div>
+        <div class="bar" id="bar-pool-scott"><div class="bar-fill" style="width:0.0%;background:#f59e0b"></div><div class="bar-fill bar-pipeline" style="width:10.0%;background:#f59e0b"></div></div>
       </div>
-      <div class="row-pct" id="pct-pool-scott" style="color:var(--green)">0%</div>
+      <div class="row-pct" id="pct-pool-scott" style="color:var(--green)">10%</div>
     </div>
     <div class="row" id="row-pool-justin">
       <div class="row-label"><div class="row-name" style="color:#8b5cf6">Justin</div><div class="row-detail">$4.0M budget</div></div>
@@ -312,9 +312,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
     <div class="pd-section" data-partner="Cyan">
       <div class="pd-header" onclick="togglePartner('Cyan')">
         <div><span class="pd-dot" style="background:#06b6d4"></span><span class="pd-name">Cyan</span></div>
-        <div class="pd-summary"><span>$0 / $8.0M</span><span class="pd-arrow" id="arrow-Cyan">▶</span></div>
+        <div class="pd-summary"><span>$400K / $8.0M</span><span class="pd-arrow" id="arrow-Cyan">▶</span></div>
       </div>
       <div class="pd-deals" id="deals-Cyan" style="display:none">
+<div class="pd-deal"><span>Stone Power <span class="type-badge">Wayfinder</span> <span class="pipe-badge">pending</span></span><span class="pd-amt">$400K</span></div>
 <div class="pd-deal"><span>Edgerun <span class="type-badge">Wayfinder</span></span><span class="pd-amt">—</span></div>
 <div class="pd-deal"><span>ReynKo, Inc. <span class="type-badge">Non-core</span></span><span class="pd-amt">—</span></div>
 <div class="pd-deal"><span>8-Fold <span class="type-badge">Wayfinder</span></span><span class="pd-amt">—</span></div>
@@ -326,10 +327,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
     <div class="pd-section" data-partner="AZ">
       <div class="pd-header" onclick="togglePartner('AZ')">
         <div><span class="pd-dot" style="background:#f43f5e"></span><span class="pd-name">AZ</span></div>
-        <div class="pd-summary"><span>$0 / $8.0M</span><span class="pd-arrow" id="arrow-AZ">▶</span></div>
+        <div class="pd-summary"><span>$1.0M / $8.0M</span><span class="pd-arrow" id="arrow-AZ">▶</span></div>
       </div>
       <div class="pd-deals" id="deals-AZ" style="display:none">
-<div class="pd-deal" style="color:var(--td)">No investments yet</div>      </div>
+<div class="pd-deal"><span>Riff Inc - Matt Woo’s company <span class="type-badge">Non-core</span> <span class="pipe-badge">pending</span></span><span class="pd-amt">$1000K</span></div>
+      </div>
     </div>
     <div class="pd-section" data-partner="Lee">
       <div class="pd-header" onclick="togglePartner('Lee')">
@@ -342,10 +344,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
     <div class="pd-section" data-partner="Scott">
       <div class="pd-header" onclick="togglePartner('Scott')">
         <div><span class="pd-dot" style="background:#f59e0b"></span><span class="pd-name">Scott</span></div>
-        <div class="pd-summary"><span>$0 / $4.0M</span><span class="pd-arrow" id="arrow-Scott">▶</span></div>
+        <div class="pd-summary"><span>$400K / $4.0M</span><span class="pd-arrow" id="arrow-Scott">▶</span></div>
       </div>
       <div class="pd-deals" id="deals-Scott" style="display:none">
-<div class="pd-deal" style="color:var(--td)">No investments yet</div>      </div>
+<div class="pd-deal"><span>Cybera <span class="type-badge">Wayfinder</span> <span class="pipe-badge">pending</span></span><span class="pd-amt">$400K</span></div>
+      </div>
     </div>
     <div class="pd-section" data-partner="Justin">
       <div class="pd-header" onclick="togglePartner('Justin')">
@@ -374,10 +377,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 <div class="card" style="margin-top:14px">
   <div class="card-hdr">
     <div><div class="card-title">Closing Pipeline</div><div class="card-sub">Deals in process · Source: Notion</div></div>
-    <div style="text-align:right"><div class="card-pct" style="color:var(--amber)">$25.9M</div><div class="card-sub">7 active deals</div></div>
+    <div style="text-align:right"><div class="card-pct" style="color:var(--amber)">$25.9M</div><div class="card-sub">8 active deals</div></div>
   </div>
-  <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;display:flex;gap:1px;margin-bottom:10px"><div style="width:91.1%;background:#2dd4bf;height:100%;border-radius:2px" title="Concentration: $23.6M (1 deals)"></div><div style="width:3.9%;background:#f59e0b;height:100%;border-radius:2px" title="Non-core: $1.0M (3 deals)"></div><div style="width:3.1%;background:#a78bfa;height:100%;border-radius:2px" title="Wayfinder: $800K (2 deals)"></div></div>
-  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"><span class="pipe-chip" style="border-color:#34d399;color:#34d399">Docs signed · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 2</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 5</span></div>
+  <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;display:flex;gap:1px;margin-bottom:10px"><div style="width:91.1%;background:#2dd4bf;height:100%;border-radius:2px" title="Concentration: $23.6M (1 deals)"></div><div style="width:3.9%;background:#f59e0b;height:100%;border-radius:2px" title="Non-core: $1.0M (3 deals)"></div><div style="width:3.1%;background:#a78bfa;height:100%;border-radius:2px" title="Wayfinder: $800K (3 deals)"></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"><span class="pipe-chip" style="border-color:#34d399;color:#34d399">Docs signed · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 2</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 6</span></div>
   <div class="pipe-table">
     <div class="pipe-row pipe-header">
       <div class="pipe-name">Company</div>
@@ -424,6 +427,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div class="pipe-row">
         <div class="pipe-name">Y/N</div>
         <div class="pipe-type">Non-core</div>
+        <div class="pipe-amt">TBD</div>
+        <div class="pipe-status" style="color:#ef4444">On Hold</div>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-name">High School Law Review (HSLR)</div>
+        <div class="pipe-type">Scout, Wayfinder</div>
         <div class="pipe-amt">TBD</div>
         <div class="pipe-status" style="color:#ef4444">On Hold</div>
       </div>
@@ -488,7 +497,7 @@ function togglePartner(name) {
 
 // -- What-If Simulator --
 const BASE = {"core": {"actual": 0, "pipeline": 500000, "budget": 70000000, "deals": 4, "target": 28}, "core_mini": {"actual": 0, "pipeline": 0, "budget": 7000000, "deals": 0, "target": 7}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 13500000, "deals": 0, "target": 8}, "concentration": {"actual": 0, "pipeline": 23600000, "budget": 86500000, "deals": 2, "target": 11}};
-const PBASE = {"cyan": {"actual": 0, "pipeline": 0, "budget": 8000000, "deals": 6, "target": 80}, "az": {"actual": 0, "pipeline": 0, "budget": 8000000, "deals": 0, "target": 20}, "lee": {"actual": 0, "pipeline": 0, "budget": 8000000, "deals": 0, "target": 40}, "scott": {"actual": 0, "pipeline": 0, "budget": 4000000, "deals": 0, "target": 20}, "justin": {"actual": 0, "pipeline": 0, "budget": 4000000, "deals": 3, "target": 20}, "pascal": {"actual": 0, "pipeline": 0, "budget": 2000000, "deals": 1, "target": 10}};
+const PBASE = {"cyan": {"actual": 0, "pipeline": 400000, "budget": 8000000, "deals": 7, "target": 80}, "az": {"actual": 0, "pipeline": 1000000, "budget": 8000000, "deals": 1, "target": 20}, "lee": {"actual": 0, "pipeline": 0, "budget": 8000000, "deals": 0, "target": 40}, "scott": {"actual": 0, "pipeline": 400000, "budget": 4000000, "deals": 1, "target": 20}, "justin": {"actual": 0, "pipeline": 0, "budget": 4000000, "deals": 3, "target": 20}, "pascal": {"actual": 0, "pipeline": 0, "budget": 2000000, "deals": 1, "target": 10}};
 const BUD = {"fund_investable": 211000000, "core_total": 83500000, "coremini_total": 7000000, "conc_total": 86500000, "pool_total": 34000000};
 
 const LABELS = {core:'Core',core_mini:'Core-mini',prea_followon:'Pre-A F/O',concentration:'Concentration'};
