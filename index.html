@@ -39,6 +39,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 .bar-fill:only-child{border-radius:4px}
 .bar-pipeline{opacity:0.4;background-image:repeating-linear-gradient(135deg,transparent,transparent 2px,rgba(255,255,255,0.15) 2px,rgba(255,255,255,0.15) 4px) !important}
 .bar-whatif{opacity:0.55;background-image:repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(255,255,255,0.25) 3px,rgba(255,255,255,0.25) 5px) !important}
+.row-section{margin-bottom:12px}.row-section:last-child{margin-bottom:0}
 .row-pct{width:44px;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0}
 .note{background:var(--s2);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:8px 12px;font-size:11px;color:var(--tm);margin-top:10px}
 .panel{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:14px}
@@ -177,22 +178,36 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div style="text-align:right"><div class="card-pct" id="core-pct" style="color:var(--green)">9.5%</div><div class="card-sub" id="core-sub">$7.9M / $83.5M</div></div>
     </div>
 
-    <div class="row" id="row-core">
-      <div class="row-label"><div class="row-name">Initial</div><div class="row-detail">6/28 deals · $70.0M budget</div></div>
-      <div class="row-bars">
-        <div class="row-stats"><span id="dep-core">$6.4M closed + $1.5M pending</span><span id="rem-core" >$62.1M left</span></div>
-        <div class="bar" id="bar-core"><div class="bar-fill" style="width:9.1%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:2.1%;background:var(--green)"></div></div>
+    <div class="row-section" id="row-core">
+      <div class="row" onclick="toggleSection('core')" style="cursor:pointer">
+        <div class="row-label"><div class="row-name">Initial</div><div class="row-detail">6/28 deals · $70.0M budget</div></div>
+        <div class="row-bars">
+          <div class="row-stats"><span id="dep-core">$6.4M closed + $1.5M pending</span><span id="rem-core" >$62.1M left</span></div>
+          <div class="bar" id="bar-core"><div class="bar-fill" style="width:9.1%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:2.1%;background:var(--green)"></div></div>
+        </div>
+        <div class="row-pct" id="pct-core" style="color:var(--green)">11%</div><span class="pd-arrow" id="arrow-core" style="margin-left:6px">▶</span>
       </div>
-      <div class="row-pct" id="pct-core" style="color:var(--green)">11%</div>
+      <div class="pd-deals" id="deals-core" style="display:none">
+<div class="pd-deal"><span>Bohr Systems</span><span class="pd-amt">$2.5M</span></div>
+<div class="pd-deal"><span>Lambda Surgical</span><span class="pd-amt">$2.2M</span></div>
+<div class="pd-deal"><span>Danger Testing</span><span class="pd-amt">$1.2M</span></div>
+<div class="pd-deal"><span>Riff Inc - Matt Woo’s company <span class="pipe-badge">pending</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>ReynKo, Inc.</span><span class="pd-amt">$500K</span></div>
+<div class="pd-deal"><span>Invictus  <span class="pipe-badge">pending</span></span><span class="pd-amt">$500K</span></div>
+      </div>
     </div>
 
-    <div class="row" id="row-prea">
-      <div class="row-label"><div class="row-name">Pre-A F/O</div><div class="row-detail">0/8 deals · $13.5M</div></div>
-      <div class="row-bars">
-        <div class="row-stats"><span id="dep-prea">$0 deployed</span><span id="rem-prea" >$13.5M left</span></div>
-        <div class="bar" id="bar-prea"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+    <div class="row-section" id="row-prea">
+      <div class="row" onclick="toggleSection('prea')" style="cursor:pointer">
+        <div class="row-label"><div class="row-name">Pre-A F/O</div><div class="row-detail">0/8 deals · $13.5M</div></div>
+        <div class="row-bars">
+          <div class="row-stats"><span id="dep-prea">$0 deployed</span><span id="rem-prea" >$13.5M left</span></div>
+          <div class="bar" id="bar-prea"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+        </div>
+        <div class="row-pct" id="pct-prea" style="color:var(--green)">0%</div><span class="pd-arrow" id="arrow-prea" style="margin-left:6px">▶</span>
       </div>
-      <div class="row-pct" id="pct-prea" style="color:var(--green)">0%</div>
+      <div class="pd-deals" id="deals-prea" style="display:none">
+<div class="pd-deal" style="color:var(--td)">No investments yet</div>      </div>
     </div>
 
     <div class="note">Pre-A Follow-on funds Core-mini → Core graduation draws (~$8M) and seed extension follow-ons (~$5.5M).</div>
@@ -205,13 +220,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div style="text-align:right"><div class="card-pct" id="cm-pct" style="color:var(--green)">0.0%</div><div class="card-sub" id="cm-sub">$0 / $7.0M</div></div>
     </div>
 
-    <div class="row" id="row-cm">
-      <div class="row-label"><div class="row-name">Core-mini</div><div class="row-detail">0/7 deals · $500K–$1.5M</div></div>
-      <div class="row-bars">
-        <div class="row-stats"><span id="dep-cm">$0 deployed</span><span id="rem-cm" >$7.0M left</span></div>
-        <div class="bar" id="bar-cm"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+    <div class="row-section" id="row-cm">
+      <div class="row" onclick="toggleSection('cm')" style="cursor:pointer">
+        <div class="row-label"><div class="row-name">Core-mini</div><div class="row-detail">0/7 deals · $500K–$1.5M</div></div>
+        <div class="row-bars">
+          <div class="row-stats"><span id="dep-cm">$0 deployed</span><span id="rem-cm" >$7.0M left</span></div>
+          <div class="bar" id="bar-cm"><div class="bar-fill" style="width:0.0%;background:var(--green)"></div></div>
+        </div>
+        <div class="row-pct" id="pct-cm" style="color:var(--green)">0%</div><span class="pd-arrow" id="arrow-cm" style="margin-left:6px">▶</span>
       </div>
-      <div class="row-pct" id="pct-cm" style="color:var(--green)">0%</div>
+      <div class="pd-deals" id="deals-cm" style="display:none">
+<div class="pd-deal" style="color:var(--td)">No investments yet</div>      </div>
     </div>
 
     <div class="note">3+ votes · externally constrained allocation · $500K–$1.5M check. Graduation to Core draws from Pre-A sleeve.</div>
@@ -226,13 +245,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div style="text-align:right"><div class="card-pct" id="conc-pct" style="color:var(--green)">27.3%</div><div class="card-sub" id="conc-sub">$23.6M / $86.5M</div></div>
     </div>
 
-    <div class="row" id="row-conc">
-      <div class="row-label"><div class="row-name">Concentration</div><div class="row-detail">1/11 deals · $86.5M</div></div>
-      <div class="row-bars">
-        <div class="row-stats"><span id="dep-conc">$23.6M deployed</span><span id="rem-conc" >$62.9M left</span></div>
-        <div class="bar" id="bar-conc"><div class="bar-fill" style="width:27.3%;background:var(--green)"></div></div>
+    <div class="row-section" id="row-conc">
+      <div class="row" onclick="toggleSection('conc')" style="cursor:pointer">
+        <div class="row-label"><div class="row-name">Concentration</div><div class="row-detail">1/11 deals · $86.5M</div></div>
+        <div class="row-bars">
+          <div class="row-stats"><span id="dep-conc">$23.6M deployed</span><span id="rem-conc" >$62.9M left</span></div>
+          <div class="bar" id="bar-conc"><div class="bar-fill" style="width:27.3%;background:var(--green)"></div></div>
+        </div>
+        <div class="row-pct" id="pct-conc" style="color:var(--green)">27%</div><span class="pd-arrow" id="arrow-conc" style="margin-left:6px">▶</span>
       </div>
-      <div class="row-pct" id="pct-conc" style="color:var(--green)">27%</div>
+      <div class="pd-deals" id="deals-conc" style="display:none">
+<div class="pd-deal"><span>Substrate</span><span class="pd-amt">$23.6M</span></div>
+      </div>
     </div>
 
     <div class="note">Concentration ($44M, 8–9 cos) + Super Concentration ($42.5M, 2 cos). New logos or existing portfolio · Series A+ · underwritten to 10x.</div>
@@ -510,18 +534,20 @@ echarts.init(document.getElementById('qc')).setOption({
 
 window.addEventListener('resize',()=>{document.querySelectorAll('[_echarts_instance_]').forEach(e=>echarts.getInstanceByDom(e)?.resize())});
 
-// -- Partner Pool toggle --
-function togglePartner(name) {
-  const el = document.getElementById('deals-'+name);
-  const arrow = document.getElementById('arrow-'+name);
+// -- Expandable section toggle (all categories + partners) --
+function toggleSection(id) {
+  const el = document.getElementById('deals-'+id);
+  const arrow = document.getElementById('arrow-'+id);
+  if(!el) return;
   if(el.style.display === 'none') {
     el.style.display = 'block';
-    arrow.classList.add('open');
+    if(arrow) arrow.classList.add('open');
   } else {
     el.style.display = 'none';
-    arrow.classList.remove('open');
+    if(arrow) arrow.classList.remove('open');
   }
 }
+function togglePartner(name) { toggleSection(name); }
 
 // -- What-If Simulator --
 const BASE = {"core": {"actual": 6400000, "pipeline": 1500000, "budget": 70000000, "deals": 6, "target": 28}, "core_mini": {"actual": 0, "pipeline": 0, "budget": 7000000, "deals": 0, "target": 7}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 13500000, "deals": 0, "target": 8}, "concentration": {"actual": 23600000, "pipeline": 0, "budget": 86500000, "deals": 1, "target": 11}};
