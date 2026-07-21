@@ -118,15 +118,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <h1>LJV Fund V — Portfolio Construction Pacing</h1>
   <div class="meta">
     <span>$236.4M Committed</span><span>~$211M Investable</span><span>Vintage 2026</span>
-    <span>As of July 17, 2026</span><span>Source: Airtable + Notion (live)</span>
+    <span>As of July 20, 2026</span><span>Source: Airtable + Notion (live)</span>
   </div>
 </div>
 
 <!-- KPI BAR -->
 <div class="kpi-bar">
-  <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$35.0M</div><div class="s" id="kpi-deployed-sub">$31.7M closed + $3.3M pending</div></div>
-  <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$176.0M</div><div class="s" id="kpi-remaining-sub">83.4% dry powder</div></div>
-  <div class="kpi"><div class="l">Core</div><div class="v" id="kpi-core" style="color:var(--green)">10.7%</div><div class="s" id="kpi-core-sub">$8.9M of $83.5M</div></div>
+  <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$36.6M</div><div class="s" id="kpi-deployed-sub">$31.7M closed + $4.9M pending</div></div>
+  <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$174.4M</div><div class="s" id="kpi-remaining-sub">82.7% dry powder</div></div>
+  <div class="kpi"><div class="l">Core</div><div class="v" id="kpi-core" style="color:var(--green)">12.6%</div><div class="s" id="kpi-core-sub">$10.5M of $83.5M</div></div>
   <div class="kpi"><div class="l">Core-mini</div><div class="v" id="kpi-cm" style="color:var(--green)">0.0%</div><div class="s" id="kpi-cm-sub">$0 of $7.0M</div></div>
   <div class="kpi"><div class="l">Concentration</div><div class="v" id="kpi-conc" style="color:var(--green)">27.3%</div><div class="s" id="kpi-conc-sub">$23.6M of $86.5M</div></div>
   <div class="kpi"><div class="l">Partner Pool</div><div class="v" id="kpi-pool" style="color:var(--green)">7.3%</div><div class="s" id="kpi-pool-sub">$2.5M of $34.0M</div></div>
@@ -180,21 +180,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="card">
     <div class="card-hdr">
       <div><div class="card-title">① Core</div><div class="card-sub">$83.5M budget · 3+ partner votes</div></div>
-      <div style="text-align:right"><div class="card-pct" id="core-pct" style="color:var(--green)">10.7%</div><div class="card-sub" id="core-sub">$8.9M / $83.5M</div></div>
+      <div style="text-align:right"><div class="card-pct" id="core-pct" style="color:var(--green)">12.6%</div><div class="card-sub" id="core-sub">$10.5M / $83.5M</div></div>
     </div>
 
     <div class="row-section" id="row-core">
       <div class="row" onclick="toggleSection('core')" style="cursor:pointer">
-        <div class="row-label"><div class="row-name">Initial</div><div class="row-detail">7/28 deals · $70.0M budget</div></div>
+        <div class="row-label"><div class="row-name">Initial</div><div class="row-detail">8/28 deals · $70.0M budget</div></div>
         <div class="row-bars">
-          <div class="row-stats"><span id="dep-core">$6.4M closed + $2.5M pending</span><span id="rem-core" >$61.1M left</span></div>
-          <div class="bar" id="bar-core"><div class="bar-fill" style="width:9.1%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:3.6%;background:var(--green)"></div></div>
+          <div class="row-stats"><span id="dep-core">$6.4M closed + $4.1M pending</span><span id="rem-core" >$59.5M left</span></div>
+          <div class="bar" id="bar-core"><div class="bar-fill" style="width:9.1%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:5.9%;background:var(--green)"></div></div>
         </div>
-        <div class="row-pct" id="pct-core" style="color:var(--green)">13%</div><span class="pd-arrow" id="arrow-core" style="margin-left:6px">▶</span>
+        <div class="row-pct" id="pct-core" style="color:var(--green)">15%</div><span class="pd-arrow" id="arrow-core" style="margin-left:6px">▶</span>
       </div>
       <div class="pd-deals" id="deals-core" style="display:none">
 <div class="pd-deal"><span>Bohr Systems</span><span class="pd-amt">$2.5M</span></div>
 <div class="pd-deal"><span>Lambda Surgical</span><span class="pd-amt">$2.2M</span></div>
+<div class="pd-deal"><span>Regbase <span class="pipe-badge">pending</span></span><span class="pd-amt">$1.6M</span></div>
 <div class="pd-deal"><span>Danger Testing</span><span class="pd-amt">$1.2M</span></div>
 <div class="pd-deal"><span>LQG <span class="pipe-badge">pending</span></span><span class="pd-amt">$1.0M</span></div>
 <div class="pd-deal"><span>Riff Inc - Matt Woo’s company <span class="pipe-badge">pending</span></span><span class="pd-amt">$1.0M</span></div>
@@ -431,10 +432,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 <div class="card" style="margin-top:14px">
   <div class="card-hdr">
     <div><div class="card-title">Closing Pipeline</div><div class="card-sub">Deals in process · Source: Notion</div></div>
-    <div style="text-align:right"><div class="card-pct" style="color:var(--amber)">$3.3M</div><div class="card-sub">8 active deals</div></div>
+    <div style="text-align:right"><div class="card-pct" style="color:var(--amber)">$5.3M</div><div class="card-sub">10 active deals</div></div>
   </div>
-  <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;display:flex;gap:1px;margin-bottom:10px"><div style="width:45.5%;background:#5b7fff;height:100%;border-radius:2px" title="Core: $1.5M (2 deals)"></div><div style="width:30.3%;background:#f59e0b;height:100%;border-radius:2px" title="Non-core: $1.0M (3 deals)"></div><div style="width:24.2%;background:#a78bfa;height:100%;border-radius:2px" title="Wayfinder: $800K (3 deals)"></div></div>
-  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 1</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 6</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Doc Prep · 2</span></div>
+  <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;display:flex;gap:1px;margin-bottom:10px"><div style="width:58.5%;background:#5b7fff;height:100%;border-radius:2px" title="Core: $3.1M (3 deals)"></div><div style="width:22.6%;background:#a78bfa;height:100%;border-radius:2px" title="Wayfinder: $1.2M (4 deals)"></div><div style="width:18.9%;background:#f59e0b;height:100%;border-radius:2px" title="Non-core: $1.0M (3 deals)"></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"><span class="pipe-chip" style="border-color:#34d399;color:#34d399">Vector prep wire · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Not started · 2</span><span class="pipe-chip" style="border-color:#ef4444;color:#ef4444">On Hold · 6</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Draft docs sent · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Legal work · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Doc Prep · 1</span><span class="pipe-chip" style="border-color:#6b7190;color:#6b7190">Draft docs ready to send · 1</span></div>
   <div class="pipe-table">
     <div class="pipe-row pipe-header">
       <div class="pipe-name">Company</div>
@@ -444,24 +445,38 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div class="pipe-status">Status</div>
     </div>
       <div class="pipe-row">
+        <div class="pipe-name">Regbase</div>
+        <div class="pipe-type">Core</div>
+        <div class="pipe-owner">Justin</div>
+        <div class="pipe-amt">$1.6M</div>
+        <div class="pipe-status" style="color:#6b7190">Draft docs sent</div>
+      </div>
+      <div class="pipe-row">
         <div class="pipe-name">LQG</div>
         <div class="pipe-type">Core</div>
         <div class="pipe-owner">Lee</div>
         <div class="pipe-amt">$1.0M</div>
-        <div class="pipe-status" style="color:#6b7190">Doc Prep</div>
+        <div class="pipe-status" style="color:#ef4444">On Hold</div>
       </div>
       <div class="pipe-row">
         <div class="pipe-name">Riff Inc - Matt Woo’s company</div>
         <div class="pipe-type">Non-core</div>
         <div class="pipe-owner">AZ</div>
         <div class="pipe-amt">$1.0M</div>
-        <div class="pipe-status" style="color:#ef4444">On Hold</div>
+        <div class="pipe-status" style="color:#6b7190">Draft docs ready to send</div>
       </div>
       <div class="pipe-row">
         <div class="pipe-name">Invictus </div>
         <div class="pipe-type">Core</div>
         <div class="pipe-owner">AZ</div>
         <div class="pipe-amt">$500K</div>
+        <div class="pipe-status" style="color:#6b7190">Not started</div>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-name">Humble</div>
+        <div class="pipe-type">Wayfinder</div>
+        <div class="pipe-owner">Scott</div>
+        <div class="pipe-amt">$400K</div>
         <div class="pipe-status" style="color:#6b7190">Not started</div>
       </div>
       <div class="pipe-row">
@@ -527,7 +542,7 @@ echarts.init(document.getElementById('tc')).setOption({
     itemStyle:{borderRadius:4,borderColor:'#141720',borderWidth:2},
     label:{color:'#e6e8ee',fontSize:10,formatter:'{b}\n${c}M'},
     labelLine:{lineStyle:{color:'#3a3d4a'}},
-    data:[{"value": 8.9, "name": "Core", "itemStyle": {"color": "#5b7fff"}}, {"value": 0.0, "name": "Pre-A F/O", "itemStyle": {"color": "#3b82f6"}}, {"value": 0.0, "name": "Core-mini", "itemStyle": {"color": "#818cf8"}}, {"value": 23.6, "name": "Concentration", "itemStyle": {"color": "#2dd4bf"}}, {"value": 2.5, "name": "Partner Pool", "itemStyle": {"color": "#a78bfa"}}]
+    data:[{"value": 10.5, "name": "Core", "itemStyle": {"color": "#5b7fff"}}, {"value": 0.0, "name": "Pre-A F/O", "itemStyle": {"color": "#3b82f6"}}, {"value": 0.0, "name": "Core-mini", "itemStyle": {"color": "#818cf8"}}, {"value": 23.6, "name": "Concentration", "itemStyle": {"color": "#2dd4bf"}}, {"value": 2.5, "name": "Partner Pool", "itemStyle": {"color": "#a78bfa"}}]
   }]
 });
 
@@ -561,7 +576,7 @@ function toggleSection(id) {
 function togglePartner(name) { toggleSection(name); }
 
 // -- What-If Simulator --
-const BASE = {"core": {"actual": 6400000, "pipeline": 2500000, "budget": 70000000, "deals": 7, "target": 28}, "core_mini": {"actual": 0, "pipeline": 0, "budget": 7000000, "deals": 0, "target": 7}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 13500000, "deals": 0, "target": 8}, "concentration": {"actual": 23600000, "pipeline": 0, "budget": 86500000, "deals": 2, "target": 11}};
+const BASE = {"core": {"actual": 6400000, "pipeline": 4100000, "budget": 70000000, "deals": 8, "target": 28}, "core_mini": {"actual": 0, "pipeline": 0, "budget": 7000000, "deals": 0, "target": 7}, "prea_followon": {"actual": 0, "pipeline": 0, "budget": 13500000, "deals": 0, "target": 8}, "concentration": {"actual": 23600000, "pipeline": 0, "budget": 86500000, "deals": 2, "target": 11}};
 const PBASE = {"cyan": {"actual": 1300000, "pipeline": 400000, "budget": 8000000, "deals": 8, "target": 80}, "az": {"actual": 0, "pipeline": 0, "budget": 8000000, "deals": 0, "target": 20}, "lee": {"actual": 0, "pipeline": 0, "budget": 8000000, "deals": 0, "target": 40}, "scott": {"actual": 0, "pipeline": 400000, "budget": 4000000, "deals": 1, "target": 20}, "justin": {"actual": 279993.57, "pipeline": 0, "budget": 4000000, "deals": 3, "target": 20}, "pascal": {"actual": 100000, "pipeline": 0, "budget": 2000000, "deals": 1, "target": 10}};
 const BUD = {"fund_investable": 211000000, "core_total": 83500000, "coremini_total": 7000000, "conc_total": 86500000, "pool_total": 34000000};
 
