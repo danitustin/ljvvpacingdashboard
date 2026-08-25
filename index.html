@@ -145,18 +145,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="wif-form">
     <div>
       <label>Check Type</label>
-      <select id="wif-type">
+      <select id="wif-type" onchange="onTypeChange()">
         <option value="core">Core</option>
         <option value="core_mini">Core-mini</option>
         <option value="prea_followon">Pre-A Follow-on</option>
         <option value="concentration">Concentration</option>
-        <option value="pool_cyan">Pool — Cyan</option>
-        <option value="pool_az">Pool — AZ</option>
-        <option value="pool_lee">Pool — Lee</option>
-        <option value="pool_scott">Pool — Scott</option>
-        <option value="pool_justin">Pool — Justin</option>
-        <option value="pool_pascal">Pool — Pascal</option>
-        
+        <optgroup label="Partner Pool">
+        <option value="pool_cyan">Cyan</option>
+        <option value="pool_az">AZ</option>
+        <option value="pool_lee">Lee</option>
+        <option value="pool_scott">Scott</option>
+        <option value="pool_justin">Justin</option>
+        <option value="pool_pascal">Pascal</option>
+        </optgroup>
       </select>
     </div>
     <div>
@@ -650,6 +651,14 @@ let scenarios = [];
 function parseAmount(s) { return parseInt(String(s).replace(/[^0-9]/g,'')) || 0; }
 function fmtM(v) { if(Math.abs(v)>=1e6) return '$'+(v/1e6).toFixed(1)+'M'; if(Math.abs(v)>=1e3) return '$'+Math.round(v/1e3)+'K'; return '$'+v.toLocaleString(); }
 function pctCol(p) { if(p<=50) return 'var(--green)'; if(p<=75) return 'var(--amber)'; return 'var(--red)'; }
+
+const TYPE_DEFAULTS = {core:'2,500,000', core_mini:'1,000,000', prea_followon:'1,500,000', concentration:'8,000,000'};
+function onTypeChange() {
+  const type = document.getElementById('wif-type').value;
+  const amtEl = document.getElementById('wif-amount');
+  if(type.startsWith('pool_')) amtEl.value = '200,000';
+  else amtEl.value = TYPE_DEFAULTS[type] || '2,000,000';
+}
 
 function addScenario() {
   const type = document.getElementById('wif-type').value;
