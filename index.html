@@ -118,13 +118,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <h1>LJV Fund V — Portfolio Construction Pacing</h1>
   <div class="meta">
     <span>$236.4M Committed</span><span>~$211M Investable</span><span>Vintage 2026</span>
-    <span>As of September 07, 2026</span><span>Source: Airtable + Notion (live)</span>
+    <span>As of September 08, 2026</span><span>Source: Airtable + Notion (live)</span>
   </div>
 </div>
 
 <!-- KPI BAR -->
 <div class="kpi-bar">
-  <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$58.6M</div><div class="s" id="kpi-deployed-sub">$49.7M closed + $8.9M pending</div></div>
+  <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$58.6M</div><div class="s" id="kpi-deployed-sub">$50.1M closed + $8.5M pending</div></div>
   <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$152.4M</div><div class="s" id="kpi-remaining-sub">72.2% dry powder</div></div>
   <div class="kpi"><div class="l">Core</div><div class="v" id="kpi-core" style="color:var(--green)">28.4%</div><div class="s" id="kpi-core-sub">$23.8M of $83.5M</div></div>
   <div class="kpi"><div class="l">Core-mini</div><div class="v" id="kpi-cm" style="color:var(--green)">2.9%</div><div class="s" id="kpi-cm-sub">$200K of $7.0M</div></div>
@@ -329,22 +329,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div class="pd-header" onclick="togglePartner('AZ')">
         <div style="display:flex;align-items:center;gap:8px;min-width:70px"><span class="pd-dot" style="background:#f43f5e"></span><span class="pd-name">AZ</span></div>
         <div style="flex:1;min-width:0;margin:0 12px">
-          <div class="row-stats"><span id="dep-pool-az">$100K closed + $400K pending</span><span style="display:flex;gap:10px"><span id="rem-pool-h1-az" >H1: $3.5M left</span><span id="rem-pool-full-az" style="opacity:0.6">Full: $7.5M left</span></span></div>
+          <div class="row-stats"><span id="dep-pool-az">$500K deployed</span><span style="display:flex;gap:10px"><span id="rem-pool-h1-az" >H1: $3.5M left</span><span id="rem-pool-full-az" style="opacity:0.6">Full: $7.5M left</span></span></div>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
             <span class="bar-label">H1</span>
-            <div class="bar" style="flex:1" id="bar-pool-h1-az"><div class="bar-fill" style="width:2.5%;background:#f43f5e"></div><div class="bar-fill bar-pipeline" style="width:10.0%;background:#f43f5e"></div></div>
+            <div class="bar" style="flex:1" id="bar-pool-h1-az"><div class="bar-fill" style="width:12.5%;background:#f43f5e"></div></div>
             <span class="bar-pct" style="color:var(--green)">12%</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px">
             <span class="bar-label">Full</span>
-            <div class="bar" style="flex:1;height:5px" id="bar-pool-az"><div class="bar-fill" style="width:1.2%;background:#f43f5e;opacity:0.5"></div><div class="bar-fill bar-pipeline" style="width:5.0%;background:#f43f5e;opacity:0.5"></div></div>
+            <div class="bar" style="flex:1;height:5px" id="bar-pool-az"><div class="bar-fill" style="width:6.2%;background:#f43f5e;opacity:0.5"></div></div>
             <span class="bar-pct" style="color:var(--green);opacity:0.6">6%</span>
           </div>
         </div>
         <span class="pd-arrow" id="arrow-AZ" style="margin-left:4px">▶</span>
       </div>
       <div class="pd-deals" id="deals-AZ" style="display:none">
-<div class="pd-deal-rich"><div class="pd-deal-top"><span>Frontier <span class="type-badge">Wayfinder</span> <span class="pipe-badge">pending</span></span><span class="pd-amt">$400K</span></div></div>
+<div class="pd-deal-rich"><div class="pd-deal-top"><span><a href="https://frontier.site/" target="_blank" rel="noopener noreferrer" class="pd-link">Frontier</a> <span class="type-badge">Wayfinder</span></span><span class="pd-amt">$400K</span></div><div class="pd-tagline">Living neuronal computing systems for scalable, continuously learning biocomputing.</div></div>
 <div class="pd-deal-rich"><div class="pd-deal-top"><span><a href="https://midasmaterials.io/" target="_blank" rel="noopener noreferrer" class="pd-link">Midas Materials</a> <span class="type-badge">Wayfinder</span></span><span class="pd-amt">$100K</span></div><div class="pd-tagline">Converting CO₂ into valuable chemical feedstocks with electrocatalytic nanomaterials.</div></div>
       </div>
     </div>
@@ -588,7 +588,7 @@ echarts.init(document.getElementById('qc')).setOption({
   grid:{left:50,right:12,top:10,bottom:30},
   xAxis:{type:'category',data:["Q2'26", "Q3'26"],axisLabel:{color:'#6b7190',fontSize:10},axisLine:{lineStyle:{color:'#282d3e'}},axisTick:{show:false}},
   yAxis:{type:'value',axisLabel:{color:'#6b7190',fontSize:10,formatter:'${value}M'},splitLine:{lineStyle:{color:'#1a1e2a'}},axisLine:{show:false}},
-  series:[{type:'bar',data:[19.3, 30.4],
+  series:[{type:'bar',data:[19.3, 30.8],
     itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#5b7fff'},{offset:1,color:'#4060cc'}]},borderRadius:[3,3,0,0]},
     barWidth:'50%',
     markLine:{data:[{type:'average',label:{formatter:'avg ${value}M',color:'#6b7190',fontSize:10},lineStyle:{color:'#6b7190',type:'dashed',width:1}}],symbol:'none'}
@@ -614,7 +614,7 @@ function togglePartner(name) { toggleSection(name); }
 
 // -- What-If Simulator --
 const BASE = {"core": {"actual": 15853689.58, "pipeline": 7500000, "budget": 70000000, "deals": 15, "target": 28}, "core_mini": {"actual": 0, "pipeline": 200000, "budget": 7000000, "deals": 1, "target": 7}, "prea_followon": {"actual": 400000, "pipeline": 0, "budget": 13500000, "deals": 1, "target": 8}, "concentration": {"actual": 29252173.91, "pipeline": 0, "budget": 86500000, "deals": 3, "target": 11}};
-const PBASE = {"cyan": {"actual": 1699999, "pipeline": 150000, "budget": 8000000, "budget_h1": 4000000, "deals": 9, "target": 80}, "az": {"actual": 100000, "pipeline": 400000, "budget": 8000000, "budget_h1": 4000000, "deals": 2, "target": 20}, "lee": {"actual": 400000, "pipeline": 400000, "budget": 8000000, "budget_h1": 4000000, "deals": 2, "target": 40}, "scott": {"actual": 1499999, "pipeline": 0, "budget": 4000000, "budget_h1": 2000000, "deals": 5, "target": 20}, "justin": {"actual": 279993.57, "pipeline": 250000, "budget": 4000000, "budget_h1": 2000000, "deals": 4, "target": 20}, "pascal": {"actual": 200500, "pipeline": 0, "budget": 2000000, "budget_h1": 1000000, "deals": 3, "target": 10}};
+const PBASE = {"cyan": {"actual": 1699999, "pipeline": 150000, "budget": 8000000, "budget_h1": 4000000, "deals": 9, "target": 80}, "az": {"actual": 500000, "pipeline": 0, "budget": 8000000, "budget_h1": 4000000, "deals": 2, "target": 20}, "lee": {"actual": 400000, "pipeline": 400000, "budget": 8000000, "budget_h1": 4000000, "deals": 2, "target": 40}, "scott": {"actual": 1499999, "pipeline": 0, "budget": 4000000, "budget_h1": 2000000, "deals": 5, "target": 20}, "justin": {"actual": 279993.57, "pipeline": 250000, "budget": 4000000, "budget_h1": 2000000, "deals": 4, "target": 20}, "pascal": {"actual": 200500, "pipeline": 0, "budget": 2000000, "budget_h1": 1000000, "deals": 3, "target": 10}};
 const BUD = {"fund_investable": 211000000, "core_total": 83500000, "coremini_total": 7000000, "conc_total": 86500000, "pool_total": 34000000};
 
 const LABELS = {core:'Core',core_mini:'Core-mini',prea_followon:'Pre-A F/O',concentration:'Concentration'};
