@@ -142,10 +142,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 <div class="kpi-bar">
   <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$69.8M</div><div class="s" id="kpi-deployed-sub">$54.6M closed + $15.2M pending</div></div>
   <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$141.2M</div><div class="s" id="kpi-remaining-sub">66.9% dry powder</div></div>
-  <div class="kpi"><div class="l">Core</div><div class="v" id="kpi-core" style="color:var(--green)">32.0%</div><div class="s" id="kpi-core-sub">$26.8M of $83.5M</div></div>
+  <div class="kpi"><div class="l">Core</div><div class="v" id="kpi-core" style="color:var(--red)">32.0%</div><div class="s" id="kpi-core-sub">$26.8M of $83.5M</div></div>
   <div class="kpi"><div class="l">Core-mini</div><div class="v" id="kpi-cm" style="color:var(--green)">2.9%</div><div class="s" id="kpi-cm-sub">$200K of $7.0M</div></div>
-  <div class="kpi"><div class="l">Concentration</div><div class="v" id="kpi-conc" style="color:var(--green)">40.8%</div><div class="s" id="kpi-conc-sub">$35.3M of $86.5M</div></div>
-  <div class="kpi"><div class="l">Partner Pool</div><div class="v" id="kpi-pool" style="color:var(--green)">22.4%</div><div class="s" id="kpi-pool-sub">$7.6M of $34.0M</div></div>
+  <div class="kpi"><div class="l">Concentration</div><div class="v" id="kpi-conc" style="color:var(--red)">40.8%</div><div class="s" id="kpi-conc-sub">$35.3M of $86.5M</div></div>
+  <div class="kpi"><div class="l">Partner Pool</div><div class="v" id="kpi-pool" style="color:var(--amber)">22.4%</div><div class="s" id="kpi-pool-sub">$7.6M of $34.0M</div></div>
 </div>
 
 <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;padding:0 2px">
@@ -230,7 +230,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="card">
     <div class="card-hdr">
       <div><div class="card-title">① Core</div><div class="card-sub">$83.5M budget · 3+ partner votes</div></div>
-      <div style="text-align:right"><div class="card-pct" id="core-pct" style="color:var(--green)">32.0%</div><div class="card-sub" id="core-sub">$26.8M / $83.5M</div></div>
+      <div style="text-align:right"><div class="card-pct" id="core-pct" style="color:var(--red)">32.0%</div><div class="card-sub" id="core-sub">$26.8M / $83.5M</div></div>
     </div>
 
     <div class="row-section" id="row-core">
@@ -309,7 +309,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="card">
     <div class="card-hdr">
       <div><div class="card-title">③ Concentration</div><div class="card-sub">$86.5M budget · full conviction</div></div>
-      <div style="text-align:right"><div class="card-pct" id="conc-pct" style="color:var(--green)">40.8%</div><div class="card-sub" id="conc-sub">$35.3M / $86.5M</div></div>
+      <div style="text-align:right"><div class="card-pct" id="conc-pct" style="color:var(--red)">40.8%</div><div class="card-sub" id="conc-sub">$35.3M / $86.5M</div></div>
     </div>
 
     <div class="row-section" id="row-conc">
@@ -345,7 +345,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="card">
     <div class="card-hdr">
       <div><div class="card-title">④ Partner Pool</div><div class="card-sub">H1: $17.0M · Full: $34.0M · max $400K/deal</div></div>
-      <div style="text-align:right"><div class="card-pct" id="pool-pct" style="color:var(--green)">22.4%</div><div class="card-sub" id="pool-sub">$7.6M / $34.0M</div></div>
+      <div style="text-align:right"><div class="card-pct" id="pool-pct" style="color:var(--amber)">22.4%</div><div class="card-sub" id="pool-sub">$7.6M / $34.0M</div></div>
     </div>
 
     <div class="pd-section">
@@ -674,6 +674,7 @@ let scenarios = [];
 function parseAmount(s) { return parseInt(String(s).replace(/[^0-9]/g,'')) || 0; }
 function fmtM(v) { if(Math.abs(v)>=1e6) return '$'+(v/1e6).toFixed(1)+'M'; if(Math.abs(v)>=1e3) return '$'+Math.round(v/1e3)+'K'; return '$'+v.toLocaleString(); }
 function pctCol(p) { if(p<=50) return 'var(--green)'; if(p<=75) return 'var(--amber)'; return 'var(--red)'; }
+function paceCol(depPct) { const r = TIME_PCT > 0 ? depPct / TIME_PCT : 0; if(r > 1.5) return 'var(--red)'; if(r > 1.1) return 'var(--amber)'; return 'var(--green)'; }
 
 function addScenario() {
   const type = document.getElementById('wif-type').value;
@@ -823,10 +824,10 @@ function recalculate() {
     kds.textContent = parts.join(' + ');
   }
 
-  // Category KPIs
+  // Category KPIs (pacing-aware colors)
   const upd = (id, val, pctV) => {
     const el = document.getElementById(id);
-    if(el) { el.textContent = pctV.toFixed(1)+'%'; el.style.color = pctCol(pctV); }
+    if(el) { el.textContent = pctV.toFixed(1)+'%'; el.style.color = paceCol(pctV); }
   };
   upd('kpi-core', coreAll, corePct);
   upd('kpi-cm', cmAll, cmPct);
@@ -842,11 +843,11 @@ function recalculate() {
   updS('kpi-conc-sub', concAll, BUD.conc_total);
   updS('kpi-pool-sub', totalPoolDep, BUD.pool_total);
 
-  // Card headers
+  // Card headers (pacing-aware colors)
   const updCard = (pctId, subId, dep, bud, pctV) => {
     const p = document.getElementById(pctId);
     const s = document.getElementById(subId);
-    if(p) { p.textContent = pctV.toFixed(1)+'%'; p.style.color = pctCol(pctV); }
+    if(p) { p.textContent = pctV.toFixed(1)+'%'; p.style.color = paceCol(pctV); }
     if(s) s.textContent = fmtM(dep)+' / '+fmtM(bud);
   };
   updCard('core-pct','core-sub', coreAll, BUD.core_total, corePct);
