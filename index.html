@@ -109,6 +109,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 .wif-rm:hover{color:var(--red)}
 .wif-impact{margin-top:10px;padding:10px 12px;background:var(--s2);border-radius:6px;font-size:11px;color:var(--tm);display:none}
 .wif-impact b{color:var(--t)}
+/* Pacing strip */
+.pacing-strip{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px 20px;margin-bottom:14px}
+.ps-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ps-title{font-size:13px;font-weight:600}
+.ps-bars{display:flex;flex-direction:column;gap:8px}
+.ps-bar-row{display:flex;align-items:center;gap:10px}
+.ps-bar-label{font-size:10px;color:var(--td);width:100px;text-align:right;font-weight:500;text-transform:uppercase;letter-spacing:.4px}
+.ps-bar{flex:1;height:10px;background:var(--s3);border-radius:5px;overflow:hidden;position:relative}
+.ps-bar-fill{height:100%;border-radius:5px}
+.ps-bar-val{font-size:11px;width:44px;font-variant-numeric:tabular-nums;font-weight:600}
+.ps-bar-marker{position:absolute;top:-2px;height:14px;width:2px;border-radius:1px;z-index:2}
+.ps-meta{display:flex;gap:20px;margin-top:10px;font-size:10px;color:var(--td)}
+.ps-meta span{display:flex;align-items:center;gap:5px}
+.ps-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.ps-ratio{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.ps-ratio-label{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.5px}
 .hidden{display:none!important}
 </style>
 </head>
@@ -124,10 +140,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 
 <!-- KPI BAR -->
 <div class="kpi-bar">
-  <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$70.2M</div><div class="s" id="kpi-deployed-sub">$54.6M closed + $15.7M pending</div></div>
-  <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$140.8M</div><div class="s" id="kpi-remaining-sub">66.7% dry powder</div></div>
+  <div class="kpi"><div class="l">Deployed</div><div class="v" id="kpi-deployed">$69.8M</div><div class="s" id="kpi-deployed-sub">$54.6M closed + $15.2M pending</div></div>
+  <div class="kpi"><div class="l">Remaining</div><div class="v" id="kpi-remaining">$141.2M</div><div class="s" id="kpi-remaining-sub">66.9% dry powder</div></div>
   <div class="kpi"><div class="l">Core</div><div class="v" id="kpi-core" style="color:var(--green)">32.0%</div><div class="s" id="kpi-core-sub">$26.8M of $83.5M</div></div>
-  <div class="kpi"><div class="l">Core-mini</div><div class="v" id="kpi-cm" style="color:var(--green)">8.6%</div><div class="s" id="kpi-cm-sub">$600K of $7.0M</div></div>
+  <div class="kpi"><div class="l">Core-mini</div><div class="v" id="kpi-cm" style="color:var(--green)">2.9%</div><div class="s" id="kpi-cm-sub">$200K of $7.0M</div></div>
   <div class="kpi"><div class="l">Concentration</div><div class="v" id="kpi-conc" style="color:var(--green)">40.8%</div><div class="s" id="kpi-conc-sub">$35.3M of $86.5M</div></div>
   <div class="kpi"><div class="l">Partner Pool</div><div class="v" id="kpi-pool" style="color:var(--green)">22.4%</div><div class="s" id="kpi-pool-sub">$7.6M of $34.0M</div></div>
 </div>
@@ -136,6 +152,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--td)"><div style="width:24px;height:6px;background:var(--blue);border-radius:3px"></div> Closed</div>
   <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--td)"><div style="width:24px;height:6px;border-radius:3px;opacity:0.4;background:var(--blue);background-image:repeating-linear-gradient(135deg,transparent,transparent 2px,rgba(255,255,255,0.15) 2px,rgba(255,255,255,0.15) 4px)"></div> Pending close</div>
   <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--td)" id="legend-whatif" class="hidden"><div style="width:24px;height:6px;border-radius:3px;opacity:0.55;background:var(--blue);background-image:repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(255,255,255,0.25) 3px,rgba(255,255,255,0.25) 5px)"></div> What-if scenario</div>
+</div>
+
+<!-- CORE PACING STRIP -->
+<div class="pacing-strip">
+  <div class="ps-header">
+    <div>
+      <div class="ps-title">Core Deployment Pacing</div>
+      <div style="font-size:11px;color:var(--td)">Jun 2026 → ~Jun 2028 · 24-month initial deployment window</div>
+    </div>
+    <div style="text-align:right">
+      <div class="ps-ratio" id="ps-ratio" style="color:var(--green)">1.8x</div>
+      <div class="ps-ratio-label" id="ps-ratio-label">ahead of linear pace</div>
+    </div>
+  </div>
+  <div class="ps-bars">
+    <div class="ps-bar-row">
+      <div class="ps-bar-label">Time elapsed</div>
+      <div class="ps-bar"><div class="ps-bar-fill" style="width:17.5%;background:var(--tm);opacity:0.4"></div></div>
+      <div class="ps-bar-val" style="color:var(--tm)">17.5%</div>
+    </div>
+    <div class="ps-bar-row">
+      <div class="ps-bar-label">Core deployed</div>
+      <div class="ps-bar" id="ps-core-bar">
+        <div class="ps-bar-fill" id="ps-core-fill" style="width:32.0%;background:var(--blue)"></div>
+        <div class="ps-bar-marker" style="left:17.5%;background:var(--amber)"></div>
+      </div>
+      <div class="ps-bar-val" id="ps-core-val" style="color:var(--blue)">32.0%</div>
+    </div>
+  </div>
+  <div class="ps-meta">
+    <span><div class="ps-dot" style="background:var(--tm);opacity:0.4"></div> 4 of 24 months</span>
+    <span><div class="ps-dot" style="background:var(--blue)"></div> <span id="ps-core-amt">$26.8M</span> of $83.5M Core deployed</span>
+    <span><div class="ps-dot" style="background:var(--amber)"></div> Linear benchmark</span>
+  </div>
 </div>
 
 <!-- WHAT-IF SIMULATOR -->
@@ -233,20 +283,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
   <div class="card">
     <div class="card-hdr">
       <div><div class="card-title">② Core-mini</div><div class="card-sub">$7.0M budget · constrained access</div></div>
-      <div style="text-align:right"><div class="card-pct" id="cm-pct" style="color:var(--green)">8.6%</div><div class="card-sub" id="cm-sub">$600K / $7.0M</div></div>
+      <div style="text-align:right"><div class="card-pct" id="cm-pct" style="color:var(--green)">2.9%</div><div class="card-sub" id="cm-sub">$200K / $7.0M</div></div>
     </div>
 
     <div class="row-section" id="row-cm">
       <div class="row" onclick="toggleSection('cm')" style="cursor:pointer">
-        <div class="row-label"><div class="row-name">Core-mini</div><div class="row-detail">2/7 deals · $500K–$1.5M</div></div>
+        <div class="row-label"><div class="row-name">Core-mini</div><div class="row-detail">1/7 deals · $500K–$1.5M</div></div>
         <div class="row-bars">
-          <div class="row-stats"><span id="dep-cm">$200K closed + $400K pending</span><span id="rem-cm" >$6.4M left</span></div>
-          <div class="bar" id="bar-cm"><div class="bar-fill" style="width:2.9%;background:var(--green)"></div><div class="bar-fill bar-pipeline" style="width:5.7%;background:var(--green)"></div></div>
+          <div class="row-stats"><span id="dep-cm">$200K deployed</span><span id="rem-cm" >$6.8M left</span></div>
+          <div class="bar" id="bar-cm"><div class="bar-fill" style="width:2.9%;background:var(--green)"></div></div>
         </div>
-        <div class="row-pct" id="pct-cm" style="color:var(--green)">9%</div><span class="pd-arrow" id="arrow-cm" style="margin-left:6px">▶</span>
+        <div class="row-pct" id="pct-cm" style="color:var(--green)">3%</div><span class="pd-arrow" id="arrow-cm" style="margin-left:6px">▶</span>
       </div>
       <div class="pd-deals" id="deals-cm" style="display:none">
-<div class="pd-deal"><span>Willow (Build for War) <span class="pipe-badge">pending</span></span><span class="pd-amt">$400K</span></div>
 <div class="pd-deal"><span>Willow</span><span class="pd-amt">$200K</span></div>
       </div>
     </div>
@@ -576,7 +625,7 @@ echarts.init(document.getElementById('tc')).setOption({
     itemStyle:{borderRadius:4,borderColor:'#141720',borderWidth:2},
     label:{color:'#e6e8ee',fontSize:10,formatter:'{b}\n${c}M'},
     labelLine:{lineStyle:{color:'#3a3d4a'}},
-    data:[{"value": 25.4, "name": "Core", "itemStyle": {"color": "#5b7fff"}}, {"value": 1.4, "name": "Pre-A F/O", "itemStyle": {"color": "#3b82f6"}}, {"value": 0.6, "name": "Core-mini", "itemStyle": {"color": "#818cf8"}}, {"value": 35.3, "name": "Concentration", "itemStyle": {"color": "#2dd4bf"}}, {"value": 7.6, "name": "Partner Pool", "itemStyle": {"color": "#a78bfa"}}]
+    data:[{"value": 25.4, "name": "Core", "itemStyle": {"color": "#5b7fff"}}, {"value": 1.4, "name": "Pre-A F/O", "itemStyle": {"color": "#3b82f6"}}, {"value": 0.2, "name": "Core-mini", "itemStyle": {"color": "#818cf8"}}, {"value": 35.3, "name": "Concentration", "itemStyle": {"color": "#2dd4bf"}}, {"value": 7.6, "name": "Partner Pool", "itemStyle": {"color": "#a78bfa"}}]
   }]
 });
 
@@ -610,10 +659,11 @@ function toggleSection(id) {
 function togglePartner(name) { toggleSection(name); }
 
 // -- What-If Simulator --
-const BASE = {"core": {"actual": 19353689.58, "pipeline": 6000000, "budget": 70000000, "deals": 15, "target": 28}, "core_mini": {"actual": 200000, "pipeline": 400000, "budget": 7000000, "deals": 2, "target": 7}, "prea_followon": {"actual": 400000, "pipeline": 1000000, "budget": 13500000, "deals": 2, "target": 8}, "concentration": {"actual": 29252173.91, "pipeline": 6000000, "budget": 86500000, "deals": 4, "target": 11}};
+const BASE = {"core": {"actual": 19353689.58, "pipeline": 6000000, "budget": 70000000, "deals": 15, "target": 28}, "core_mini": {"actual": 200000, "pipeline": 0, "budget": 7000000, "deals": 1, "target": 7}, "prea_followon": {"actual": 400000, "pipeline": 1000000, "budget": 13500000, "deals": 2, "target": 8}, "concentration": {"actual": 29252173.91, "pipeline": 6000000, "budget": 86500000, "deals": 4, "target": 11}};
 const PBASE = {"cyan": {"actual": 1899999, "pipeline": 150000, "budget": 8000000, "budget_h1": 4000000, "deals": 10, "target": 80}, "az": {"actual": 500000, "pipeline": 500000, "budget": 8000000, "budget_h1": 4000000, "deals": 4, "target": 20}, "lee": {"actual": 400000, "pipeline": 1400000, "budget": 8000000, "budget_h1": 4000000, "deals": 3, "target": 40}, "scott": {"actual": 1799999, "pipeline": 0, "budget": 4000000, "budget_h1": 2000000, "deals": 6, "target": 20}, "justin": {"actual": 479993.57, "pipeline": 200000, "budget": 4000000, "budget_h1": 2000000, "deals": 5, "target": 20}, "pascal": {"actual": 300500, "pipeline": 0, "budget": 2000000, "budget_h1": 1000000, "deals": 4, "target": 10}};
 const BUD = {"fund_investable": 211000000, "core_total": 83500000, "coremini_total": 7000000, "conc_total": 86500000, "pool_total": 34000000};
 
+const TIME_PCT = 17.52;
 const LABELS = {core:'Core',core_mini:'Core-mini',prea_followon:'Pre-A F/O',concentration:'Concentration'};
 const PARTNER_LABELS = {"pool_cyan": "Pool \u2014 Cyan", "pool_az": "Pool \u2014 AZ", "pool_lee": "Pool \u2014 Lee", "pool_scott": "Pool \u2014 Scott", "pool_justin": "Pool \u2014 Justin", "pool_pascal": "Pool \u2014 Pascal"};
 const PARTNER_COLORS = {"cyan": "#06b6d4", "az": "#f43f5e", "lee": "#14b8a6", "scott": "#f59e0b", "justin": "#8b5cf6", "pascal": "#64748b"};
@@ -803,6 +853,23 @@ function recalculate() {
   updCard('cm-pct','cm-sub', cmAll, BUD.coremini_total, cmPct);
   updCard('conc-pct','conc-sub', concAll, BUD.conc_total, concPct);
   updCard('pool-pct','pool-sub', totalPoolDep, BUD.pool_total, poolPct);
+
+  // Pacing strip (Core vs. time)
+  const psRatio = TIME_PCT > 0 ? corePct / TIME_PCT : 0;
+  const psRatioEl = document.getElementById('ps-ratio');
+  const psLabelEl = document.getElementById('ps-ratio-label');
+  const psFill = document.getElementById('ps-core-fill');
+  const psVal = document.getElementById('ps-core-val');
+  const psAmt = document.getElementById('ps-core-amt');
+  if(psRatioEl) {
+    psRatioEl.textContent = psRatio.toFixed(1)+'x';
+    if(psRatio >= 1.1) { psRatioEl.style.color = 'var(--green)'; if(psLabelEl) psLabelEl.textContent = 'ahead of linear pace'; }
+    else if(psRatio >= 0.9) { psRatioEl.style.color = 'var(--amber)'; if(psLabelEl) psLabelEl.textContent = 'on linear pace'; }
+    else { psRatioEl.style.color = 'var(--red)'; if(psLabelEl) psLabelEl.textContent = 'behind linear pace'; }
+  }
+  if(psFill) psFill.style.width = Math.min(corePct,100).toFixed(1)+'%';
+  if(psVal) psVal.textContent = corePct.toFixed(1)+'%';
+  if(psAmt) psAmt.textContent = fmtM(coreAll);
 
   // Impact summary
   if(totalWif > 0) {
