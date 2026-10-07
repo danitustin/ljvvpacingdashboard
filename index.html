@@ -162,8 +162,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
       <div style="font-size:11px;color:var(--td)">Jun 2026 → ~Jun 2028 · 24-month initial deployment window</div>
     </div>
     <div style="text-align:right">
-      <div class="ps-ratio" id="ps-ratio" style="color:var(--green)">1.8x</div>
-      <div class="ps-ratio-label" id="ps-ratio-label">ahead of linear pace</div>
+      <div class="ps-ratio" id="ps-ratio" style="color:var(--red)">1.8x</div>
+      <div class="ps-ratio-label" id="ps-ratio-label">well ahead of linear pace</div>
     </div>
   </div>
   <div class="ps-bars">
@@ -863,8 +863,9 @@ function recalculate() {
   const psAmt = document.getElementById('ps-core-amt');
   if(psRatioEl) {
     psRatioEl.textContent = psRatio.toFixed(1)+'x';
-    if(psRatio >= 1.1) { psRatioEl.style.color = 'var(--green)'; if(psLabelEl) psLabelEl.textContent = 'ahead of linear pace'; }
-    else if(psRatio >= 0.9) { psRatioEl.style.color = 'var(--amber)'; if(psLabelEl) psLabelEl.textContent = 'on linear pace'; }
+    if(psRatio > 1.5) { psRatioEl.style.color = 'var(--red)'; if(psLabelEl) psLabelEl.textContent = 'well ahead of linear pace'; }
+    else if(psRatio > 1.1) { psRatioEl.style.color = 'var(--amber)'; if(psLabelEl) psLabelEl.textContent = 'ahead of linear pace'; }
+    else if(psRatio >= 0.9) { psRatioEl.style.color = 'var(--green)'; if(psLabelEl) psLabelEl.textContent = 'on pace'; }
     else { psRatioEl.style.color = 'var(--red)'; if(psLabelEl) psLabelEl.textContent = 'behind linear pace'; }
   }
   if(psFill) psFill.style.width = Math.min(corePct,100).toFixed(1)+'%';
