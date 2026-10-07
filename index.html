@@ -84,6 +84,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
 .pd-deal{display:flex;justify-content:space-between;padding:3px 0;font-size:11px;border-bottom:1px solid var(--s3)}
 .pd-deal:last-child{border-bottom:none}
 .pd-amt{color:var(--tm);font-variant-numeric:tabular-nums}
+.pd-meta-dl{color:var(--td);font-size:10px;margin-left:6px;font-weight:500}
+.pd-meta-votes{color:var(--td);font-size:10px;margin-left:4px;opacity:0.7}
+.pd-meta-votes::before{content:"·";margin-right:4px}
 .type-badge{display:inline-block;background:var(--s3);color:var(--td);padding:1px 5px;border-radius:3px;font-size:9px;margin-left:4px;vertical-align:middle}
 .pipe-badge{display:inline-block;background:var(--amber);color:#000;padding:1px 5px;border-radius:3px;font-size:9px;margin-left:4px;vertical-align:middle;font-weight:600}
 /* What-if */
@@ -243,21 +246,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="row-pct" id="pct-core" style="color:var(--green)">36%</div><span class="pd-arrow" id="arrow-core" style="margin-left:6px">▶</span>
       </div>
       <div class="pd-deals" id="deals-core" style="display:none">
-<div class="pd-deal"><span>Dentronic</span><span class="pd-amt">$3.0M</span></div>
-<div class="pd-deal"><span>Monid <span class="pipe-badge">pending</span></span><span class="pd-amt">$3.0M</span></div>
-<div class="pd-deal"><span>Shielded</span><span class="pd-amt">$2.5M</span></div>
-<div class="pd-deal"><span>Bohr Systems</span><span class="pd-amt">$2.5M</span></div>
-<div class="pd-deal"><span>Lambda Surgical</span><span class="pd-amt">$2.2M</span></div>
-<div class="pd-deal"><span>Lys (upgrade from Wayfinder) <span class="pipe-badge">pending</span></span><span class="pd-amt">$2.0M</span></div>
-<div class="pd-deal"><span>Mount Thor</span><span class="pd-amt">$1.9M</span></div>
-<div class="pd-deal"><span>Regbase</span><span class="pd-amt">$1.6M</span></div>
-<div class="pd-deal"><span>Danger Testing</span><span class="pd-amt">$1.2M</span></div>
-<div class="pd-deal"><span>Riff</span><span class="pd-amt">$1.0M</span></div>
-<div class="pd-deal"><span>London Quantum Group (LQG)</span><span class="pd-amt">$1.0M</span></div>
-<div class="pd-deal"><span>Enot Labs</span><span class="pd-amt">$1.0M</span></div>
-<div class="pd-deal"><span>InPractice Health</span><span class="pd-amt">$1.0M</span></div>
-<div class="pd-deal"><span>LQG (London Quantum Group) <span class="pipe-badge">pending</span></span><span class="pd-amt">$1.0M</span></div>
-<div class="pd-deal"><span>ReynKo</span><span class="pd-amt">$500K</span></div>
+<div class="pd-deal"><span>Dentronic <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, LJ, SB</span></span><span class="pd-amt">$3.0M</span></div>
+<div class="pd-deal"><span>Monid <span class="pipe-badge">pending</span> <span class="pd-meta-dl">Scott</span></span><span class="pd-amt">$3.0M</span></div>
+<div class="pd-deal"><span>Shielded <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, LJ, JM</span></span><span class="pd-amt">$2.5M</span></div>
+<div class="pd-deal"><span>Bohr Systems <span class="pd-meta-dl">Lee</span> <span class="pd-meta-votes">AZ, CB, JM, LJ</span></span><span class="pd-amt">$2.5M</span></div>
+<div class="pd-deal"><span>Lambda Surgical <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, CB, PLG</span></span><span class="pd-amt">$2.2M</span></div>
+<div class="pd-deal"><span>Lys (upgrade from Wayfinder) <span class="pipe-badge">pending</span> <span class="pd-meta-dl">Cyan</span></span><span class="pd-amt">$2.0M</span></div>
+<div class="pd-deal"><span>Mount Thor <span class="pd-meta-dl">Lee</span> <span class="pd-meta-votes">LJ, SB, PLG</span></span><span class="pd-amt">$1.9M</span></div>
+<div class="pd-deal"><span>Regbase <span class="pd-meta-dl">Pascal</span> <span class="pd-meta-votes">JM, LJ, PLG</span></span><span class="pd-amt">$1.6M</span></div>
+<div class="pd-deal"><span>Danger Testing <span class="pd-meta-dl">Lee</span> <span class="pd-meta-votes">CB, LJ, MM</span></span><span class="pd-amt">$1.2M</span></div>
+<div class="pd-deal"><span>Riff <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, LJ</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>London Quantum Group (LQG) <span class="pd-meta-dl">Lee</span> <span class="pd-meta-votes">LJ, JB, AZ</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>Enot Labs <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, PLG, SB</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>InPractice Health <span class="pd-meta-dl">Justin</span> <span class="pd-meta-votes">JM, LJ, PLG</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>LQG (London Quantum Group) <span class="pipe-badge">pending</span> <span class="pd-meta-dl">Lee</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>ReynKo <span class="pd-meta-dl">Cyan</span> <span class="pd-meta-votes">CB, MM, PLG</span></span><span class="pd-amt">$500K</span></div>
       </div>
     </div>
 
@@ -271,8 +274,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="row-pct" id="pct-prea" style="color:var(--green)">10%</div><span class="pd-arrow" id="arrow-prea" style="margin-left:6px">▶</span>
       </div>
       <div class="pd-deals" id="deals-prea" style="display:none">
-<div class="pd-deal"><span>Aion <span class="pipe-badge">pending</span></span><span class="pd-amt">$1.0M</span></div>
-<div class="pd-deal"><span>IdeaLab</span><span class="pd-amt">$400K</span></div>
+<div class="pd-deal"><span>Aion <span class="pipe-badge">pending</span> <span class="pd-meta-dl">Lee</span></span><span class="pd-amt">$1.0M</span></div>
+<div class="pd-deal"><span>IdeaLab <span class="pd-meta-dl">Scott</span> <span class="pd-meta-votes">SB, LJ</span></span><span class="pd-amt">$400K</span></div>
       </div>
     </div>
 
@@ -296,7 +299,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="row-pct" id="pct-cm" style="color:var(--green)">3%</div><span class="pd-arrow" id="arrow-cm" style="margin-left:6px">▶</span>
       </div>
       <div class="pd-deals" id="deals-cm" style="display:none">
-<div class="pd-deal"><span>Willow</span><span class="pd-amt">$200K</span></div>
+<div class="pd-deal"><span>Willow <span class="pd-meta-dl">Pascal</span></span><span class="pd-amt">$200K</span></div>
       </div>
     </div>
 
@@ -322,10 +325,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
         <div class="row-pct" id="pct-conc" style="color:var(--green)">41%</div><span class="pd-arrow" id="arrow-conc" style="margin-left:6px">▶</span>
       </div>
       <div class="pd-deals" id="deals-conc" style="display:none">
-<div class="pd-deal"><span>Substrate</span><span class="pd-amt">$12.0M</span></div>
-<div class="pd-deal"><span>Substrate</span><span class="pd-amt">$11.6M</span></div>
-<div class="pd-deal"><span>Remanie <span class="pipe-badge">pending</span></span><span class="pd-amt">$6.0M</span></div>
-<div class="pd-deal"><span>Ziina</span><span class="pd-amt">$5.7M</span></div>
+<div class="pd-deal"><span>Substrate <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, LJ, SB</span></span><span class="pd-amt">$12.0M</span></div>
+<div class="pd-deal"><span>Substrate <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, LJ, SB</span></span><span class="pd-amt">$11.6M</span></div>
+<div class="pd-deal"><span>Remanie <span class="pipe-badge">pending</span> <span class="pd-meta-dl">Lee</span></span><span class="pd-amt">$6.0M</span></div>
+<div class="pd-deal"><span>Ziina <span class="pd-meta-dl">AZ</span> <span class="pd-meta-votes">AZ, LJ, PLG</span></span><span class="pd-amt">$5.7M</span></div>
       </div>
     </div>
 
